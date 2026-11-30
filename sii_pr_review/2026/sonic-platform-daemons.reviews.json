@@ -846,6 +846,553 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T14:30:28Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T14:30:37Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T14:30:47Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T15:17:58Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T15:18:08Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T16:02:48Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T16:02:58Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T16:30:21Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-08T16:30:30Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T08:06:51Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T08:06:57Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines will not run the associated pipelines, because the pull request was updated after the run command was issued. Review the pull request again and issue a new run command.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T08:07:09Z",
+        "comment_author": "lolyu",
+        "comment_body": "@StormLiangMS thanks for the review. Both issues are fixed, and the pipeline now builds and tests the crate.\n\n### 1. [P1] TLS handshake before `READY`: 698cd8a\n\n- The connector now makes the TCP connection and does TLS itself, with the rustls configuration tonic's `ClientTlsConfig` built from `GRPCCLIENT` (the CA as the only root, the client identity for mutual TLS, ALPN `h2`, `grpc_ssl_credential` as the server name). tonic then connects as to a plaintext endpoint, and the origin keeps `https`.\n- One 5 s deadline bounds TCP, TLS and the SoC's first HTTP/2 frame (SETTINGS). The channel is `READY` only once all three are through, as in grpc-core. An attempt that fails or takes longer is `TRANSIENT_FAILURE` and writes `response=failure`; retries keep the channel in `TRANSIENT_FAILURE`, as pick_first does, and write no more failures.\n- The attempt runs in a task of its own: tonic drives an attempt only while a request waits to be sent on it, so a handshake still stalled at the RPC's 0.5 s deadline would otherwise never time out.\n- Tests: `stalled_tls_handshake_fails_then_recovers` (TCP accepted, TLS never continued: `TRANSIENT_FAILURE` and one failure within the deadline, never `READY`; the next connection completes TLS and is `READY`), `failed_tls_handshake_is_transient_failure` and `connection_without_http2_settings_fails`; `refused_connection_writes_failure` also checks that retries write no more failures. Three black-box tests that failed before now pass: `test_active_active_soc_unreachable`, `test_active_active_connection_status_follows_soc` and `test_active_active_connection_status_tls_handshake_failure`.\n\n### 2. [P2] Command replayed ahead of a pending insertion: cc57e15\n\n- A request for a port without an actor now creates the actor when the port is a mux port by startup's rule: in the namespace's port map, and in `MUX_CABLE` with a cable type. The actor initializes the port first and the request waits behind that, so it no longer matters whether a port's first request or its `TRANSCEIVER_INFO` event comes first. A port configured while its cable is already in, which gets no `TRANSCEIVER_INFO` event, is served too.\n- Test: `request_replayed_ahead_of_its_port_insertion_is_answered`: two ports configured after startup; the first one's insertion starts the subscription, whose replay holds a probe of the second written before the subscription took effect, and the second one's insertion comes after it.\n\n### CI coverage: 2401414\n\nmaster got the Rust workspace and the \"Rust daemons: lint and test with coverage\" step meanwhile (#915, #916), so the branch is rebased on it and the crate joins the workspace as `crates/ycabled`:\n\n- named as the workspace's members are (`crates/README.md`): package `sonic-ycabled-rs`, binary `/usr/bin/ycabled`; PyO3 0.30, the workspace's;\n- the pipeline's clippy `-D warnings` and `cargo llvm-cov --workspace` cover it (148 tests, 87.5% line coverage), and `debian/` builds and tests it as the package `sonic-ycabled-rs`;\n- the redis-layer tests need a `redis-server`, which the package build's sonic-slave lacks: they skip there, and fail rather than skip in the pipeline, which sets `YCABLED_REQUIRE_REDIS`.\n\nThe black-box suite against the binary built in the workspace: 364 passed, 2 skipped (Python-only mechanisms).\n\n### Dual-ToR testbed validation\n\nOn the KVM dualtor testbeds (VPP, master image, pmon on trixie with Python 3.13), ycabled-rs replaced Python ycabled on both ToRs:\n\n- active-active: the 49 `show/config muxcable` commands answer as with Python; `test_tor_switchover_impact[active-active-planned]`, 100 iterations, no disruption; no errors in syslog;\n- active-standby: the CLI, toggles, probes and telemetry check out the same way; `test_switchover_impact` is running, results to follow.\n"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T08:12:52Z",
+        "comment_author": "lolyu",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T08:12:58Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines will not run the associated pipelines, because the pull request was updated after the run command was issued. Review the pull request again and issue a new run command.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:06:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:06:12Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines will not run the associated pipelines, because the pull request was updated after the run command was issued. Review the pull request again and issue a new run command.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:31:19Z",
+        "comment_author": "lolyu",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:31:27Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines will not run the associated pipelines, because the pull request was updated after the run command was issued. Review the pull request again and issue a new run command.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:33:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T09:34:05Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T10:26:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T10:26:24Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T11:42:20Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T11:42:28Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines will not run the associated pipelines, because the pull request was updated after the run command was issued. Review the pull request again and issue a new run command.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T11:46:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T11:47:04Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T12:16:57Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T12:17:01Z",
+        "comment_author": "lolyu",
+        "comment_body": "On the \"needs a closer look\" note in Copilot's review of 172fc02 (a transient platform API load failure kept for good):\n\n- **At startup** the same failure already made ycabled-rs exit for supervisord to restart it (black-box `test_startup_platform_api_failure_exits`). The gap was the lazy bridge start for an active-standby port configured after startup, which kept the failure.\n- **Fix (8c34cb3):** the later start now exits the same way. A start that panics counts as a failure too.\n- **Unit test:** `tests::bridge::lazy_bridge_failure_runs_on_failure`, which fails without the fix.\n- **End to end** on the black-box harness, with the platform API broken after startup: ycabled-rs now logs `ycabled-rs failed: no platform API for the active-standby ports` and exits with 1 after its 11 s minimum run. 172fc02 kept running with the port unserved.\n\nPython ycabled loads the platform API at startup only. If it fails, Python falls back to the legacy sfputil plugin, and exits when there is none.\n"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T12:17:07Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T12:51:45Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T12:51:57Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T13:24:28Z",
+        "comment_author": "lolyu",
+        "comment_body": "On the two findings Copilot's review of ea3886c left for a human reviewer, both fixed in 570200a:\n\n- **Concurrent access to shared I2C buses across namespaces:** the telemetry limits were per namespace: one active-standby call at a time, and 16 active-active passes. They are now shared by every namespace, as Python's one telemetry thread serves them all. Test: `actor::tests::telemetry_calls_take_turns_across_namespaces`.\n- **Discarded replacement settings:** a command sent again with only new arguments has the same command row as the first, so the first one's answer deleted it, and its settings were never applied. A command now runs with its argument row as it was when it started, and is answered only while that row and its command row are both unchanged. Test: `tests::cli::arguments_replaced_while_it_runs_are_not_answered`.\n\nEach test fails without its fix. 162 unit tests; black-box suite: 364 passed, 2 skipped, with all 200 DB contract entries exercised.\n"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T13:24:33Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-27T13:24:43Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-11-30T00:13:57Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**40 of 40 changed files have qualified approval** for head commit `570200a7ba4b5063db8a827f464e4275de948294`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @stormliangms.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 3 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/</code> | 5 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/doc/</code> | 1 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/python/</code> | 1 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/src/</code> | 14 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/src/actor/</code> | 4 | <code>/</code> | Approved | - | 0 | - |\n| <code>/crates/ycabled/src/tests/</code> | 6 | <code>/</code> | Approved | - | 0 | - |\n| <code>/debian/</code> | 2 | <code>/</code> | Approved | - | 0 | - |\n| <code>/sonic-ycabled/blackbox/bench/</code> | 2 | <code>/sonic-ycabled/</code> | Approved | - | 0 | - |\n| <code>/sonic-ycabled/blackbox/harness/</code> | 2 | <code>/sonic-ycabled/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-platform-daemons/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T14:40:27Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T14:52:11Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:17:52Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:17:55Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:17:57Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:18:00Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:18:02Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:18:04Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:18:07Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:18:10Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T15:25:17Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:44Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:46Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:48Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:51Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:53Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:02:56Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:10:06Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:30:10Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:30:12Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:30:14Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-08T16:38:19Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-24T12:25:42Z",
+        "review_author": "StormLiangMS"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T08:14:33Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:05:54Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:05:57Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:06:00Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:06:02Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:06:05Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:06:08Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:15:25Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T09:43:53Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T10:33:17Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:42:10Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:42:13Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:42:16Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:42:19Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:42:22Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:48:14Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T11:56:21Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T12:25:07Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T12:51:47Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T12:51:50Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T12:51:54Z",
+        "review_author": "lolyu"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T12:58:09Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-27T13:31:35Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-30T00:13:41Z",
+        "review_author": "StormLiangMS"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-11-30T00:13:51Z",
+        "review_author": "StormLiangMS"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "latestReview_at": "2026-11-27T13:31:35Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 944,
+        "repo": "sonic-platform-daemons",
+        "latestReview_at": "2026-11-30T00:13:51Z",
+        "latestReview_author": "StormLiangMS",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 943,
         "repo": "sonic-platform-daemons",
         "comment_at": "2026-11-06T03:31:39Z",
