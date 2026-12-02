@@ -1,5 +1,122 @@
 [
     {
+        "number": 931,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T18:05:47Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 931,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T18:05:56Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 931,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T18:06:12Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 931,
+        "repo": "sonic-gnmi",
+        "review_at": "2026-12-01T20:02:43Z",
+        "review_author": "bhouse-nexthop"
+    },
+    {
+        "number": 931,
+        "repo": "sonic-gnmi",
+        "latestReview_at": "2026-12-01T20:02:43Z",
+        "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T10:46:48Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T10:46:57Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T10:47:12Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T15:13:09Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**2 of 2 changed files have qualified approval** for head commit `b7428569a7b47751651e482777f2872dcc7e7a73`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 2 | <code>/</code> | Approved | @hdwhdw | 1 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-gnmi/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T15:27:48Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:b7428569a7b47751651e482777f2872dcc7e7a73 -->\nMerge risk assessment requested for head commit `b7428569a7b47751651e482777f2872dcc7e7a73`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T15:35:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b0ee77355cf23e46e5faf5a:b7428569a7b47751651e482777f2872dcc7e7a73 -->\n**Medium merge risk; Validate before merge. \ud83d\udfe2 Confidence: High.** Direct source/caller inspection and revision-matched component CI strongly support a bounded, recoverable failure mode; the remaining gaps are ARM64 completion and image-level SFTP deployment validation.\n\n- **Pinned revision:** [`b7428569a7b47751651e482777f2872dcc7e7a73`](https://github.com/sonic-net/sonic-gnmi/commit/b7428569a7b47751651e482777f2872dcc7e7a73) against [`master` base `ec9b8188c369048b35e365991fb7b6e886666227`](https://github.com/sonic-net/sonic-gnmi/commit/ec9b8188c369048b35e365991fb7b6e886666227); current merge ref [`35f6814bce39934fbc8cd396f223687ed626c594`](https://github.com/sonic-net/sonic-gnmi/commit/35f6814bce39934fbc8cd396f223687ed626c594) contains exactly that pair.\n- **Behavioral scope:** the two-file change raises `github.com/pkg/sftp` from `v1.13.12` to `v1.13.13`. SONiC uses it in `internal/download/remote.go` for a single read-only SFTP handle feeding authenticated gNOI Containerz image deployment. The imported client changes add duplicate-handle protection and close failed `NewClient` sessions; the release's server-side race/security fix is not on SONiC's production client path. A regression would normally fail the deployment before image loading, with existing temporary-file cleanup, rather than alter forwarding or persistent configuration.\n- **Validation:** the exact PR revision passed Go static checks, race-enabled pure-package tests (including six direct SFTP download/cancellation/size-limit cases), integration tests, memory-leak tests, AMD64 package build, diff coverage, and the [AMD64 Bazel production-output/package test](https://github.com/sonic-net/sonic-gnmi/actions/runs/46629958670/job/142581553112). Three recent exact-base master builds were also clean. No assertion weakening, skip expansion, retry masking, schema/API break, transitive-module change, or log-analyzer suppression was found.\n- **Remaining before merge:** require the current ARM64 package check to finish successfully, then preferably smoke-test one provenance-linked candidate `docker-sonic-gnmi` image by completing a gNOI Containerz SFTP deploy against a standard OpenSSH server. The current [`sonic-buildimage` snapshot](https://github.com/sonic-net/sonic-buildimage/commit/fd260ca35e89224f4fb72d5bf3b9a8f18a28b9f0) still pins the PR base, so no candidate image/runtime test plan was available at the assessment cutoff (`2026-12-01T15:28:00.806Z`).\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T15:45:23Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "@sonic-net/sonic-gnmi-maintainer, @eharrison24, @lguohan, @qiluo-msft, @rlhui, @stormliangms, @tracey-li5, @xinliu-seattle, @yejianquan, @yijingyan2, @yxieca-admin, @zhangyanzhao, this Qualified-approval PR has medium merge risk. Please help approve the current head commit to allow automatic merging.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "review_at": "2026-12-01T15:13:02Z",
+        "review_author": "hdwhdw"
+    },
+    {
+        "number": 930,
+        "repo": "sonic-gnmi",
+        "latestReview_at": "2026-12-01T15:13:02Z",
+        "latestReview_author": "hdwhdw",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 929,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T02:15:04Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 929,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T02:15:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 929,
+        "repo": "sonic-gnmi",
+        "comment_at": "2026-12-01T02:15:29Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
         "number": 928,
         "repo": "sonic-gnmi",
         "comment_at": "2026-11-28T03:46:44Z",
