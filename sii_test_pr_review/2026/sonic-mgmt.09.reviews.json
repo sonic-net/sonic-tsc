@@ -2968,6 +2968,13 @@
     {
         "number": 28145,
         "repo": "sonic-mgmt",
+        "comment_at": "2026-12-03T01:33:51Z",
+        "comment_author": "weiguo-nvidia",
+        "comment_body": "Hi @Xichen96, a review of the 202608 backport of this PR (Azure/sonic-mgmt.msft#1553) found an issue that comes from this change and is also on master:\n\n`get_container_processes()` runs `docker top` without `module_ignore_errors=True`. If the gNMI container is not running when teardown starts, `recover_cert_config()` fails at its first step and skips the supervisor restore and both `del_gnmi_client_common_name()` calls. Before this change, `pkill` ignored errors, so that cleanup still ran.\n\nDetails are in R1 of the report: https://github.com/yxieca/sonic-review-reports/pull/97\n\nCould you help fix it on master?\n\nCC: @yxieca "
+    },
+    {
+        "number": 28145,
+        "repo": "sonic-mgmt",
         "review_at": "2026-09-23T06:14:11Z",
         "review_author": "copilot-pull-request-reviewer"
     },
