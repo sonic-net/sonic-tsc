@@ -4906,6 +4906,193 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-04-29T17:54:57Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-04-29T17:55:08Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-04-30T03:08:49Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-04-30T03:08:58Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-07T03:58:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-07T03:59:01Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-07T04:37:30Z",
+        "comment_author": "cshivashgit",
+        "comment_body": "@Xichen96  please review\r\n\r\nCC: @ashutosh-agrawal "
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-11T02:01:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-11T02:01:15Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-13T03:37:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-13T03:38:04Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-13T04:17:11Z",
+        "comment_author": "cshivashgit",
+        "comment_body": "> `is_vxlan_interface()` has two failure modes worth addressing before merge.\r\n> \r\n> **Failure 1 \u2014 silent drop for hyphenated tunnel names.** `VXLAN_TUNNEL.name` in YANG (`sonic-vxlan.yang`) is unconstrained `string`. A tunnel named `vtep-1` lands in the set as `vtep-1`, but a packet on `vtep-1-200` calls `find('-')` \u2192 strips to `vtep` \u2192 MISS \u2192 packet dropped silently. Same bug class this PR is fixing.\r\n> \r\n> **Failure 2 \u2014 false positive for prefix-sharing names.** Any non-VXLAN interface whose name strips to a tunnel name passes the check. Set has `VXLAN`; a bridge / docker netdev named `VXLAN-Mgmt` strips to `VXLAN` \u2192 HIT \u2192 packet dispatched via the VXLAN path it shouldn't be on.\r\n> \r\n> Failure 1 is solvable cheaply (try-full-name first, then `rfind('-')` instead of `find('-')`). Failure 2 isn't \u2014 robustly identifying a VXLAN netdev needs the actual mapping from `VXLAN_TUNNEL_MAP` (key is `<tunnel>|<mapname>`, netdev is `<tunnel>-<mapname>`). Either subscribe to `VXLAN_TUNNEL_MAP` and store full expected netdev names in the set, or be explicit in code that we accept the false-positive risk.\r\n> \r\n> **Tests required.** `dhcp4relay/test/` has the mock infra (`mock_table.cpp`, `mock_consumerstatetable.cpp`). Please add at minimum:\r\n> \r\n> * `is_vxlan_interface(\"VXLAN\")` after primed set \u2192 true\r\n> * `is_vxlan_interface(\"VXLAN-101\")` after primed set \u2192 true\r\n> * `is_vxlan_interface(\"Ethernet0\")` \u2192 false\r\n> * `is_vxlan_interface(\"vtep-1-200\")` with set = {`vtep-1`} \u2192 true (covers Failure 1)\r\n> * `is_vxlan_interface(\"VXLAN-Mgmt\")` with set = {`VXLAN`} \u2192 false (covers Failure 2)\r\n> * `process_vxlan_tunnel_notification` SET / DEL roundtrip\r\n> * Primer: pre-existing `VXLAN_TUNNEL` keys appear in set after `SYNC_BARRIER`\r\n\r\n@Xichen96 Addressed"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-05-25T06:17:05Z",
+        "comment_author": "cshivashgit",
+        "comment_body": "@Xichen96  please review"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-06-15T13:26:34Z",
+        "comment_author": "cshivashgit",
+        "comment_body": "@Xichen96  Gentle remainder for review"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-06-23T04:06:22Z",
+        "comment_author": "linux-foundation-easycla",
+        "comment_body": "<a href=\"https://easycla.lfx.linuxfoundation.org/#/?version=2\"><img src=\"https://s3.amazonaws.com/cla-project-logo-prod/cla-signed.svg?v=2\" alt=\"CLA Signed\" align=\"left\" height=\"28\" width=\"328\" ></a><br >The committers listed above are authorized under a signed CLA.<ul><li>:white_check_mark: login: ashutosh-agrawal / name: Ashutosh Agrawal (f777a5304a6611a0523707231a2a6cdb765a59db)</li><li>:white_check_mark: login: cshivashgit / name: Shivashankar C R (6a1011cbcfcbd827af16c9b36d62ec6f67fd2b63, 7e0e70234d10f82b3f54a0ce788e5470e0e5f1ed, 975536de0635586f08d5fa262863bce0d7345678)</li><li>:white_check_mark: login: cshivashgit / name: Shivashankar CR (3ab1e04a21653246d1e3c435d4cb9a404ccffef4, b71b7f817d68966e2c8ceb7c9212c1fee68f6833, ca653b61c08be6b056f96ea9176cc07d7a12da16)</li></ul>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-06-23T04:06:23Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-06-23T04:06:32Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines successfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-07-07T04:58:15Z",
+        "comment_author": "ashutosh-agrawal",
+        "comment_body": "@StormLiangMS Please help with review."
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T00:29:10Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T00:29:21Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T01:05:59Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**6 of 6 changed files have qualified approval** for head commit `12abf99a18a13426995d25f51938bb2c49f2289a`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/dhcp4relay/src/</code> | 4 | <code>/dhcp4relay/src/</code> | Approved | @Xichen96 | 0.6792 | - |\n| <code>/dhcp4relay/test/</code> | 2 | <code>/dhcp4relay/test/</code> | Approved | @Xichen96 | 1 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-dhcp-relay/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T01:35:13Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:12abf99a18a13426995d25f51938bb2c49f2289a -->\nMerge risk assessment requested for head commit `12abf99a18a13426995d25f51938bb2c49f2289a`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T02:01:06Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b1218d055cf23e46e5fb76a:12abf99a18a13426995d25f51938bb2c49f2289a -->\n## Elastictest merge-risk assessment\n\n**Medium merge risk; Validate before merge. \ud83d\udfe2 Confidence: High.** Assessed head `12abf99a18a13426995d25f51938bb2c49f2289a` against `master` base `2f7c635f10fec8c5a2b31351abc3d5ef04951370`.\n\n- This changes production `dhcp4relay` packet acceptance: VxLAN netdevices are derived from `VXLAN_TUNNEL_MAP`, primed at startup, and maintained through runtime SET/DEL events. A defect can silently drop DHCP requests and prevent clients from obtaining leases, but exposure is bounded to DHCP over VxLAN.\n- The current head addresses the earlier hyphenated-name and false-positive concerns with exact expected netdevice names. Focused tests cover exact matches, malformed rows, startup priming, and SET/DEL handling; the current head also has qualified approval and successful amd64/component checks.\n- No candidate buildimage pin or installed-image test proves the changed relay in a SONiC image, and arm builds were still incomplete at the assessment cutoff.\n\nBefore merge, complete the architecture checks and validate boot-time plus runtime VxLAN map add/delete with a non-`VXLAN` tunnel name in an integrated SONiC image.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "comment_at": "2026-12-04T03:18:55Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "@sonic-net/sonic-dhcp-relay-maintainer, @eharrison24, @lguohan, @qiluo-msft, @rlhui, @stormliangms, @tracey-li5, @xinliu-seattle, @yejianquan, @yijingyan2, @yxieca-admin, @zhangyanzhao, this Qualified-approval PR has medium merge risk. Please help approve the current head commit to allow automatic merging.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "review_at": "2026-05-10T17:08:27Z",
+        "review_author": "Xichen96"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "review_at": "2026-12-04T01:05:53Z",
+        "review_author": "Xichen96"
+    },
+    {
+        "number": 109,
+        "repo": "sonic-dhcp-relay",
+        "latestReview_at": "2026-12-04T01:05:53Z",
+        "latestReview_author": "Xichen96",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 108,
         "repo": "sonic-dhcp-relay",
         "comment_at": "2026-04-29T14:06:37Z",

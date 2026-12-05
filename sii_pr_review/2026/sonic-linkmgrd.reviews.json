@@ -429,6 +429,169 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-11-13T16:41:35Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-11-13T16:41:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-11-13T16:41:56Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-11-20T22:41:25Z",
+        "comment_author": "zjswhhh",
+        "comment_body": ">No additional runtime tests were run on this branch. Component package CI and installed-image validation are pending. Protected warm-restart validation is also pending.\r\n\r\nThere is no validation done for this change? "
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-11-23T16:11:57Z",
+        "comment_author": "ashutosh-agrawal",
+        "comment_body": "The testing section is out of date. The package builds passed on amd64, arm64, and armhf, with all 190 unit tests passing on each. [Component CI](https://dev.azure.com/mssonic/build/_build/results?buildId=1275687)\n\nThe integration image included this change. The standard DualToR and optional DualToR VPP jobs passed. The active-active DualToR VPP job failed. [Integration PR #30501](https://github.com/sonic-net/sonic-buildimage/pull/30501) \u00b7 [Integration CI](https://dev.azure.com/mssonic/build/_build/results?buildId=1282389)\n\nWe still need to run a DualToR warm restart with Redis protection enabled and confirm that linkmgrd restores the mux mode in `CONFIG_DB`.\n"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T19:10:59Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `e5fd5b5a5eb9534fc95f94be3a299a62755f45de`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @qiluo-msft.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/src/</code> | 1 | <code>/src/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-linkmgrd/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-linkmgrd/blob/77f3386c2e41718bebecb62845ce41552320f3f3/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T19:35:45Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:e5fd5b5a5eb9534fc95f94be3a299a62755f45de -->\nMerge risk assessment requested for head commit `e5fd5b5a5eb9534fc95f94be3a299a62755f45de`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T19:56:49Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T19:57:01Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T20:10:38Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b11c49055cf23e46e5fb687:ff2c6b04d652d8588beec7c697e687d5d310abcd -->\n## Elastictest merge-risk assessment\n\n**Revision:** [`ff2c6b04d652d8588beec7c697e687d5d310abcd`](https://github.com/sonic-net/sonic-linkmgrd/commit/ff2c6b04d652d8588beec7c697e687d5d310abcd) against base `2c473621440fd3d08db6bf2009bd7286cee2f55c`  \n**Risk:** `medium`  \n**Confidence:** High  \n**Recommendation:** **Validate before merge**\n\n- This merge-only refresh retains the assigned source change [`e5fd5b5a5eb9534fc95f94be3a299a62755f45de`](https://github.com/sonic-net/sonic-linkmgrd/commit/e5fd5b5a5eb9534fc95f94be3a299a62755f45de): three local APPL_DB, STATE_DB and warm-restart CONFIG_DB writers opt into native authentication. A regression is bounded to DualToR link-manager behavior, but can affect mux state and traffic recovery.\n- The exact source change passed the [component pipeline](https://dev.azure.com/mssonic/build/_build/results?buildId=1275687). Two integration images, [build 1282389](https://dev.azure.com/mssonic/build/_build/results?buildId=1282389) and [build 1286438](https://dev.azure.com/mssonic/build/_build/results?buildId=1286438), pinned the same source patch; direct linkmgrd restart, mux-toggle and periodic-sync cases produced 28 passes, 28 intended skips, no failures and no retries across six DualToR plans.\n- The current merge-only head's refreshed component CI was still running at readback. The retained image runs used legacy Redis mode, and no protected DualToR warm restart verified that mux mode is restored to CONFIG_DB.\n- Before merge, complete current-head CI and run a Redis-enforcement DualToR warm restart covering active-standby and active-active behavior, service restart, mux restoration and posttest recovery.\n\nNo actionable source defect was found.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T20:35:34Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:ff2c6b04d652d8588beec7c697e687d5d310abcd -->\nMerge risk assessment requested for head commit `ff2c6b04d652d8588beec7c697e687d5d310abcd`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T21:01:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b11d29647b729e0b7b8ffb5:ff2c6b04d652d8588beec7c697e687d5d310abcd -->\n## Elastictest merge-risk assessment\n\n**Revision:** [`ff2c6b04d652d8588beec7c697e687d5d310abcd`](https://github.com/sonic-net/sonic-linkmgrd/commit/ff2c6b04d652d8588beec7c697e687d5d310abcd) against base [`2c473621440fd3d08db6bf2009bd7286cee2f55c`](https://github.com/sonic-net/sonic-linkmgrd/commit/2c473621440fd3d08db6bf2009bd7286cee2f55c)  \n**Risk:** `medium`  \n**Confidence:** High  \n**Recommendation:** **Validate before merge**\n\n- This merge-only refresh retains source change [`e5fd5b5a5eb9534fc95f94be3a299a62755f45de`](https://github.com/sonic-net/sonic-linkmgrd/commit/e5fd5b5a5eb9534fc95f94be3a299a62755f45de): three local APPL_DB, STATE_DB, and warm-restart CONFIG_DB writers request native authentication. The exposure is bounded to DualToR link-manager behavior, but a regression can affect mux state and traffic recovery, so the change is `medium` risk.\n- Refreshed-head Azure component CI completed successfully for amd64, arm64, and armhf. Two current-head GitHub checks remain failed: `Analyze native source (cpp, AMD64)` and `Linkmgrd source and installed TARs (AMD64)`; their detailed logs were unavailable through the assessment evidence surface, so they remain explicit merge blockers.\n- Integration builds 1282389 and 1286438 pinned the same functional patch. Direct linkmgrd restart, mux-toggle, and periodic-sync coverage produced 28 passes, 28 intended skips, no failures, and no retries across six DualToR plans. Comparable 14-day target-branch history was likewise clean apart from three isolated errors across thousands of plans.\n- Those images used legacy Redis mode and did not verify the changed warm-restart CONFIG_DB writer under native enforcement. Before merge, diagnose the two failed GitHub checks and run a protected DualToR warm restart covering active-standby and active-active behavior, linkmgrd restart, mux restoration, traffic recovery, and posttest cleanup.\n\nNo actionable source defect was found.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T23:22:45Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-03T23:22:55Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-04T17:35:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**2 of 2 changed files have qualified approval** for head commit `2e7afc2287cd4b534d25240e2b5881fa58cace43`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 1 | <code>/</code> | Approved | @zjswhhh | 0.4362 | @zjswhhh |\n| <code>/src/</code> | 1 | <code>/src/</code> | Approved | - | 0 | @zjswhhh |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-linkmgrd/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-linkmgrd/blob/2c473621440fd3d08db6bf2009bd7286cee2f55c/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-04T17:43:16Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:2e7afc2287cd4b534d25240e2b5881fa58cace43 -->\nMerge risk assessment requested for head commit `2e7afc2287cd4b534d25240e2b5881fa58cace43`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "comment_at": "2026-12-04T18:01:34Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b12fbb447b729e0b7b901a8:2e7afc2287cd4b534d25240e2b5881fa58cace43 -->\n## Elastictest merge-risk assessment\n\n**Revision:** [`2e7afc2287cd4b534d25240e2b5881fa58cace43`](https://github.com/sonic-net/sonic-linkmgrd/commit/2e7afc2287cd4b534d25240e2b5881fa58cace43) against base [`2c473621440fd3d08db6bf2009bd7286cee2f55c`](https://github.com/sonic-net/sonic-linkmgrd/commit/2c473621440fd3d08db6bf2009bd7286cee2f55c)  \n**Risk:** `medium`  \n**Confidence:** High  \n**Recommendation:** **Validate before merge**\n\n- Three local APPL_DB, STATE_DB, and warm-restart CONFIG_DB writers opt into swss-common's native authentication. Legacy mode remains compatible, but a startup or credential-policy regression can stop linkmgrd writes and affect DualToR mux state and traffic recovery, so the bounded service change is `medium` risk.\n- The current head also moves the Bazel swss-common dependency from the prior Bazel line to [`3caa533cb5c66366cf63949204dcdb0b1edfcf96`](https://github.com/sonic-net/sonic-swss-common/commit/3caa533cb5c66366cf63949204dcdb0b1edfcf96), which supplies the required overload. Exact-head [component build 1295965](https://dev.azure.com/mssonic/build/_build/results?buildId=1295965) tested merge commit [`24ceff077897853ba97dc37ab46acd06447fb7f3`](https://github.com/sonic-net/sonic-linkmgrd/commit/24ceff077897853ba97dc37ab46acd06447fb7f3): amd64, arm64, and armhf each passed all 190 unit tests, and all current PR checks\u2014including the Bazel source/installed-TAR lane\u2014are green.\n- [Integration builds 1282389](https://dev.azure.com/mssonic/build/_build/results?buildId=1282389) and [1286438](https://dev.azure.com/mssonic/build/_build/results?buildId=1286438) pinned the same three source edits with matching auth-capable swss-common revisions. Direct linkmgrd restart, mux-toggle, and periodic-sync coverage produced 28 passes, 28 topology-intended skips, no direct failures, and no retries across six DualToR plans.\n- Those image runs used the default legacy Redis mode, not enforcement. A refreshed integration build containing current swss-common was still incomplete at the assessment cutoff, and no protected DualToR warm restart has verified CONFIG_DB mux restoration, active-standby and active-active behavior, traffic recovery, or posttest cleanup.\n\nNo actionable source defect was found. Complete the protected-mode warm-restart qualification with immutable image provenance before merge.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "review_at": "2026-12-03T19:10:52Z",
+        "review_author": "qiluo-msft"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "review_at": "2026-12-03T20:52:31Z",
+        "review_author": "zjswhhh"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "review_at": "2026-12-03T22:47:28Z",
+        "review_author": "ashutosh-agrawal"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "review_at": "2026-12-04T02:06:26Z",
+        "review_author": "ashutosh-agrawal"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "review_at": "2026-12-04T17:34:52Z",
+        "review_author": "zjswhhh"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "latestReview_at": "2026-12-04T17:34:52Z",
+        "latestReview_author": "zjswhhh",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-linkmgrd",
+        "latestReview_at": "2026-12-03T19:10:52Z",
+        "latestReview_author": "qiluo-msft",
+        "latestReview_state": "DISMISSED"
+    },
+    {
         "number": 353,
         "repo": "sonic-linkmgrd",
         "comment_at": "2026-09-01T20:28:21Z",
