@@ -1,5 +1,79 @@
 [
     {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-04T23:08:07Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-04T23:08:15Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-04T23:08:25Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-04T23:41:34Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-04T23:41:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-05T16:34:42Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 4 changed files have qualified approval** for head commit `1f00164ec311eea9381fa4c311821cc933c8bc6e`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 1 | <code>/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/bazel/</code> | 2 | <code>/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/tests/bazel/</code> | 1 | <code>/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-platform-daemons/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-12-04T23:09:51Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-12-04T23:43:04Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "review_at": "2026-12-05T16:33:53Z",
+        "review_author": "bhouse-nexthop"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "latestReview_at": "2026-12-04T23:43:04Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 1002,
+        "repo": "sonic-platform-daemons",
+        "latestReview_at": "2026-12-05T16:33:53Z",
+        "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 1000,
         "repo": "sonic-platform-daemons",
         "comment_at": "2026-12-04T09:25:34Z",
@@ -4379,6 +4453,13 @@
         "comment_at": "2026-12-03T20:42:09Z",
         "comment_author": "judyjoseph",
         "comment_body": "> Answers to the gNMI certificate questions:\r\n> \r\n> **Server name.** The BMC connects to the switch-host link address (`bmc_if_addr`). It verifies the server certificate against `ca_crt` and one fixed name, `switch-host.bmc-link.sonic`. The daemon does not read this name from the host. If the name does not match, the handshake fails and the daemon forces the shutdown (`rpc_failure`).\r\n> \r\n> **CN validation.** The host does it, in sonic-gnmi. This PR does not change it.\r\n> \r\n> * `Reboot` and `RebootStatus` call `authenticate()`: [gnoi_system.go#L200-L204](https://github.com/sonic-net/sonic-gnmi/blob/9eddf07669f33ffa11589eaebaeec16b2fdd70ef/gnmi_server/gnoi_system.go#L200-L204).\r\n> * With `user_auth` = `cert`, the server reads the CN of the client certificate and looks for its role in `GNMI_CLIENT_CERT`. A CN without a role gets `Unauthenticated`: [clientCertAuth.go#L115-L147](https://github.com/sonic-net/sonic-gnmi/blob/9eddf07669f33ffa11589eaebaeec16b2fdd70ef/gnmi_server/clientCertAuth.go#L115-L147), [#L260-L293](https://github.com/sonic-net/sonic-gnmi/blob/9eddf07669f33ffa11589eaebaeec16b2fdd70ef/gnmi_server/clientCertAuth.go#L260-L293).\r\n> * `gnmi-native.sh` sets this mode: [gnmi-native.sh#L186-L197](https://github.com/sonic-net/sonic-buildimage/blob/5f2d270ca1b4efbd16b0d99b53815985758db038/dockers/docker-sonic-gnmi/gnmi-native.sh#L186-L197).\r\n> \r\n> the hostname / ip may can change based on CA restriction\r\n\r\nI have created an issue to track this GNMI_SERVER config is today present in both BMC and Switch-Host, which GNMI_CLIENT which we introduce now is present only in BMC"
+    },
+    {
+        "number": 923,
+        "repo": "sonic-platform-daemons",
+        "comment_at": "2026-12-05T02:03:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to msft-202608: https://github.com/Azure/sonic-platform-daemons.msft/pull/102"
     },
     {
         "number": 923,
