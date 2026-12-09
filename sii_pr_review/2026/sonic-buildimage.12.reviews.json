@@ -41,6 +41,267 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T19:51:28Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T19:51:37Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T19:51:56Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T20:10:18Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T20:10:35Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:59:07Z",
+        "comment_author": "qiluo-msft",
+        "comment_body": "lgtm, sums entry matches the v9.24.1 zip from proxy.golang.org, and `OCI regression checks` is green here now.\n\nCan you design the follow-up so nobody refreshes `go.zip.sums.json` by hand again? How master broke:\n1. Renovate bumped go-redis in sonic-mgmt-common ([#318](https://github.com/sonic-net/sonic-mgmt-common/pull/318)).\n2. The daily `submodule-update` pipeline moved the pointer in #31401. It never runs `go-lock`.\n3. `sources` and `OCI regression checks` went red, but #31401 merged anyway.\n\nWhy it merged: master requires only `EasyCLA`, `Azure.sonic-buildimage` and `Semgrep`, and `automerge_scan.yml` looks only at `Azure.sonic-buildimage`.\n\nIdeas for the design:\n- A workflow on `mssonicbld` / `submodule-*` PRs that runs `tools/bazel/go-lock` and pushes the updated sums to the PR branch. Use an App or bot token so CI re-runs. Only for submodules that own Go modules, and only on branches that have `go-lock`.\n- A gate job that always runs and passes when no relevant paths changed, so it can be a required check. `bazel-registry-sources.yml` is path-filtered, so it can't be required as is.\n- `automerge_scan.yml` should also refuse to merge when a Bazel check fails.\n- A `go-lock --check` step so a stale file fails with a clear message.\n\nRenovate can't do this part here. buildimage has no Go modules for it, and the hosted app can't run `go-lock`.\n\nwdyt? Fine if it's a separate PR.\n"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T01:04:21Z",
+        "comment_author": "bhouse-nexthop",
+        "comment_body": "Agreed on all four; I'll do them as separate PRs. One change: I'd have the submodule-update pipeline run `go-lock` itself, rather than a second workflow pushing to its PRs. That avoids a second bot writing to another bot's branch and the token it needs to re-trigger CI.\n\nCould you approve this one so master is green in the meantime?"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:11:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `83694c37d56f27c231cd50d70ba1eecd46878440`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @qiluo-msft.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/tools/bazel/go/</code> | 1 | <code>/tools/bazel/go/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/5c3165bf8f9ee07637ee5727549a59f54713ce0c/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:35:16Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:83694c37d56f27c231cd50d70ba1eecd46878440 -->\nMerge risk assessment requested for head commit `83694c37d56f27c231cd50d70ba1eecd46878440`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:47:03Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b176ce47129638be4640cc4:83694c37d56f27c231cd50d70ba1eecd46878440 -->\n## Merge-risk assessment\n\nAssessed [head `83694c37d56f27c231cd50d70ba1eecd46878440`](https://github.com/sonic-net/sonic-buildimage/commit/83694c37d56f27c231cd50d70ba1eecd46878440) of [PR #31462](https://github.com/sonic-net/sonic-buildimage/pull/31462) against [master](https://github.com/sonic-net/sonic-buildimage/tree/master).\n\n**Risk: low. Recommendation: Validate before merge.**\n\n### Scope and evidence\n\n- The PR changes only [`tools/bazel/go/go.zip.sums.json`](https://github.com/sonic-net/sonic-buildimage/blob/83694c37d56f27c231cd50d70ba1eecd46878440/tools/bazel/go/go.zip.sums.json), replacing the ZIP checksum for `go-redis/v9` `v9.23.0` with `v9.24.1`.\n- The pinned [Management Common dependency](https://github.com/sonic-net/sonic-mgmt-common/blob/355a21fa747e178bf0b1b3ff709acbf6bfb653cb/go.mod) and [REST API dependency](https://github.com/sonic-net/sonic-restapi/blob/617a03c53f2113ec89e2e44f18f1feb5aaa43d68/go-server-server/go.mod) already require `v9.24.1`; no runtime source or submodule pointer changes are in this PR.\n- The lock is consumed by [`MODULE.bazel`](https://github.com/sonic-net/sonic-buildimage/blob/83694c37d56f27c231cd50d70ba1eecd46878440/MODULE.bazel) and checked by [`tools/bazel/go-lock`](https://github.com/sonic-net/sonic-buildimage/blob/83694c37d56f27c231cd50d70ba1eecd46878440/tools/bazel/go-lock).\n\n### Validation and remaining gap\n\n- [Azure.sonic-buildimage build 1299836](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1299836) had successful source/conflict and OCI checks, but container package/archive failures were also reported and the aggregate image build was incomplete at the assessment cutoff.\n- No exact-head Elastictest plans were found in the fixed 14-day window. The assessment did not run a build or test, and the exposed pipeline details were insufficient to attribute the failed jobs.\n- Complete the required build checks, inspect the failed container/archive tasks, and verify a clean AMD64/ARM64 Bazel lock check before relying on the green subchecks.\n\nMERGE_RISK=low"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T02:11:30Z",
+        "review_author": "qiluo-msft"
+    },
+    {
+        "number": 31462,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T02:11:30Z",
+        "latestReview_author": "qiluo-msft",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31460,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T17:19:31Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31460,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T17:19:39Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31460,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T17:20:00Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31460,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T13:04:23Z",
+        "review_author": "bhouse-nexthop"
+    },
+    {
+        "number": 31460,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T13:04:23Z",
+        "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31455,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T13:18:33Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31455,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T13:18:42Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31455,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T13:18:59Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31455,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T13:04:14Z",
+        "review_author": "bhouse-nexthop"
+    },
+    {
+        "number": 31455,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T13:04:14Z",
+        "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T06:48:42Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T06:48:51Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T06:49:07Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T12:47:48Z",
+        "comment_author": "lunyue-ms",
+        "comment_body": "/azp run Azure.docker-ptf"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T12:48:04Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T22:38:38Z",
+        "comment_author": "lunyue-ms",
+        "comment_body": "/azp run Azure.docker-sonic-mgmt"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T22:38:50Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:00:01Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**5 of 5 changed files have qualified approval** for head commit `dc339f12539a769dd486b6dee8fd093646ebae60`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @yijingyan2.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/.azure-pipelines/</code> | 5 | <code>/.azure-pipelines/</code> | Approved | @yijingyan2 | 1 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3a096878d318543fef54ca8443024505eb9c77d9/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:34:35Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:dc339f12539a769dd486b6dee8fd093646ebae60 -->\nMerge risk assessment requested for head commit `dc339f12539a769dd486b6dee8fd093646ebae60`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:41:15Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b17428b81e1c891ac193aed:dc339f12539a769dd486b6dee8fd093646ebae60 -->\n## Elastictest merge-risk assessment\n\n**Risk: medium. \ud83d\udfe0 Confidence: Medium. Recommendation: Validate before merge.**\n\nAssessed [head `dc339f12539a769dd486b6dee8fd093646ebae60`](https://github.com/sonic-net/sonic-buildimage/commit/dc339f12539a769dd486b6dee8fd093646ebae60) against [base `3a096878d318543fef54ca8443024505eb9c77d9`](https://github.com/sonic-net/sonic-buildimage/commit/3a096878d318543fef54ca8443024505eb9c77d9), with evidence cutoff 2026-12-07 23:34:49 UTC. The [pool changes](https://github.com/sonic-net/sonic-buildimage/pull/31447/files) affect amd64 Docker build/publication, slave-image and common-library jobs. A missing capability, capacity or registry permission can interrupt these pipelines or their artifacts; ARM pool routing and shipped source are unchanged. The diff and one exercised new-pool job bound the impact, but failed checks and untested publication leave material uncertainty.\n\n**Evidence and gaps**\n- The [bullseye slave check](https://github.com/sonic-net/sonic-buildimage/runs/146626922036) built on the new amd64 pool using [the CI merge of this head and base](https://github.com/sonic-net/sonic-buildimage/commit/f43e3f42de0e7e6924e1897240d659c617f17097); its optional scan had issues. Its PR path did not exercise registry login and publication.\n- The [docker-ptf check](https://github.com/sonic-net/sonic-buildimage/runs/146887164900) succeeded, but its DPU plan skipped all 77 selected DASH cases, so that success is not DPU feature coverage. Installed-image provenance is not fully established.\n- Thirteen docker-sonic-mgmt test plans failed during management-repository checkout in preparation, including the [t0 check](https://github.com/sonic-net/sonic-buildimage/runs/146765964852). The cause is not established; a [rerun](https://github.com/sonic-net/sonic-buildimage/runs/147038100016) was still building at the cutoff. The [OCI regression check](https://github.com/sonic-net/sonic-buildimage/actions/runs/47766724030/job/146453492341) and optional vulnerability scans also failed and need review.\n\n**Before merge:** resolve the management-plan preparation failures and failed checks; verify common-library and slave jobs across the affected distributions and ARM routing; and exercise non-PR registry login/publish and artifact provenance on the new pool. A successful PR build alone does not cover publication.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T01:39:29Z",
+        "comment_author": "lunyue-ms",
+        "comment_body": "/azp run Azure.docker-sonic-mgmt"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T01:39:42Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T06:50:19Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T22:59:48Z",
+        "review_author": "yijingyan2"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-07T06:50:19Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 31447,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-07T22:59:48Z",
+        "latestReview_author": "yijingyan2",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 31445,
         "repo": "sonic-buildimage",
         "comment_at": "2026-12-07T05:45:13Z",
@@ -171,6 +432,141 @@
         "comment_at": "2026-12-06T20:02:00Z",
         "comment_author": "azure-pipelines",
         "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:12:03Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:12:12Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:12:26Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:14:36Z",
+        "comment_author": "antonio-nexthop",
+        "comment_body": "cc: @bhouse-nexthop "
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:18:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:18:28Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:34:26Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T19:34:40Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T23:09:26Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T23:09:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T17:30:03Z",
+        "comment_author": "antonio-nexthop",
+        "comment_body": "cc: @saiarcot895 appreciate you taking a look :) Thank you very much!"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T16:12:53Z",
+        "comment_author": "antonio-nexthop",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T16:29:45Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 6 changed files have qualified approval** for head commit `35f1e05e33ccac52e0a945750a7201918f6a8bd9`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 4 | <code>/</code> | Awaiting qualified approval | @saiarcot895 | 0.3036 | - |\n| <code>/rules/</code> | 1 | <code>/rules/</code> | Approved | @saiarcot895 | 0.5122 | - |\n| <code>/scripts/</code> | 1 | <code>/scripts/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/852e83bc90b13ca5ee75649fc35948088cbc2caa/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T16:31:47Z",
+        "comment_author": "antonio-nexthop",
+        "comment_body": "Thank you @saiarcot895 ! We appreciate it."
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T17:31:13Z",
+        "review_author": "saiarcot895"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T17:43:58Z",
+        "review_author": "saiarcot895"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T17:48:13Z",
+        "review_author": "antonio-nexthop"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T17:51:58Z",
+        "review_author": "antonio-nexthop"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T16:29:32Z",
+        "review_author": "saiarcot895"
+    },
+    {
+        "number": 31420,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T16:29:32Z",
+        "latestReview_author": "saiarcot895",
+        "latestReview_state": "APPROVED"
     },
     {
         "number": 31414,
@@ -666,6 +1062,190 @@
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-12-07T13:13:37Z",
         "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T23:58:24Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T23:58:34Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T23:58:48Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T23:58:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "This PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T01:35:01Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 3 changed files have qualified approval** for head commit `4d09f425637e050c17008738b934a51e00d84df7`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/src/sonic-yang-models/yang-models/</code> | 1 | <code>/src/sonic-yang-models/yang-models/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/046610787548551e0deddb79ab698cfe4981a191/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T06:54:01Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Added tested label(s): Tested for 202611 Branch. The corresponding branches are checked in the **Tested branch** section and have branch-specific test information in the **Test result** section of the PR description.\n\nAdded request label(s): Request for 202611 Branch. These branches are requested in the **Backport** section of the PR description, and their matching **Tested for** labels are now present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T07:12:31Z",
+        "comment_author": "abdosi",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T07:12:48Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T15:38:01Z",
+        "comment_author": "lotus-nexthop",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T15:38:04Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T15:38:06Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1297425:\n\n\n\u2705Stage **BuildVS**:\n- Job vpp: retried."
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T07:09:28Z",
+        "comment_author": "abdosi",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T16:17:37Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T16:17:55Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T17:42:54Z",
+        "comment_author": "darius-nexthop",
+        "comment_body": "@saksarav-nokia @narasim-microsoft Can you help sign off on this change?"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T21:32:56Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T21:33:15Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T21:43:41Z",
+        "comment_author": "darius-nexthop",
+        "comment_body": "@saksarav-nokia @narasim-microsoft @abdosi Comments are addressed, please help sign off. Thanks!"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T21:45:41Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 3 changed files have qualified approval** for head commit `626ae859f7c5cdb99795e4f3d02d9f8c34f6da7b`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/src/sonic-yang-models/yang-models/</code> | 1 | <code>/src/sonic-yang-models/yang-models/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3ad45b14137a900937b03a3ad38b1a32eda93181/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T01:02:39Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 3 changed files have qualified approval** for head commit `626ae859f7c5cdb99795e4f3d02d9f8c34f6da7b`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests_config/</code> | Awaiting qualified approval | @abdosi | 0.1613 | - |\n| <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | 1 | <code>/src/sonic-yang-models/tests/yang_model_tests/tests/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/src/sonic-yang-models/yang-models/</code> | 1 | <code>/src/sonic-yang-models/yang-models/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3ad45b14137a900937b03a3ad38b1a32eda93181/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-05T01:32:22Z",
+        "review_author": "abdosi"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T18:02:02Z",
+        "review_author": "saksarav-nokia"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T21:43:16Z",
+        "review_author": "darius-nexthop"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T21:45:26Z",
+        "review_author": "saksarav-nokia"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T01:02:27Z",
+        "review_author": "abdosi"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T01:02:27Z",
+        "latestReview_author": "abdosi",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31384,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-07T21:45:26Z",
+        "latestReview_author": "saksarav-nokia",
         "latestReview_state": "APPROVED"
     },
     {
@@ -1191,6 +1771,121 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T00:03:11Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T00:03:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T00:03:34Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T06:49:43Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T06:49:58Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T17:18:52Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T17:19:05Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T22:57:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T22:57:45Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:24:07Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**5 of 5 changed files have qualified approval** for head commit `f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @qiluo-msft.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 1 | <code>/</code> | Approved | @qiluo-msft | 0.408 | - |\n| <code>/src/redis-dump-load.patch/</code> | 3 | <code>/src/</code> | Approved | @qiluo-msft | 0.4639 | - |\n| <code>/src/sonic-py-common/tests/</code> | 1 | <code>/src/sonic-py-common/tests/</code> | Approved | @qiluo-msft | 0.4699 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/c283a55acb11fb883862311c7a27c7223d2c8e59/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:35:16Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e -->\nMerge risk assessment requested for head commit `f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T02:47:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b176ce47129638be4640cc4:f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e -->\n## Merge-risk assessment\n\nAssessed [head `f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e`](https://github.com/sonic-net/sonic-buildimage/commit/f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e) of [PR #31351](https://github.com/sonic-net/sonic-buildimage/pull/31351) against [master](https://github.com/sonic-net/sonic-buildimage/tree/master).\n\n**Risk: medium. Recommendation: Validate before merge.**\n\n### Scope and evidence\n\n- The PR adds a patch to the shared `redis-dump-load` source and wires it into both the [Make quilt series](https://github.com/sonic-net/sonic-buildimage/blob/f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e/src/redis-dump-load.patch/series) and [Bazel override](https://github.com/sonic-net/sonic-buildimage/blob/f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e/MODULE.bazel).\n- [`0004-Forward-Unix-socket-for-pretty-dumps.patch`](https://github.com/sonic-net/sonic-buildimage/blob/f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e/src/redis-dump-load.patch/0004-Forward-Unix-socket-for-pretty-dumps.patch) passes the selected `unix_socket_path` through the existing pretty-print call. This is a bounded, read-only management utility behavior change.\n- The added [regression test](https://github.com/sonic-net/sonic-buildimage/blob/f16bf658f3d76be52c5f5f2ef5bbc6c978c8f23e/src/sonic-py-common/tests/test_redis_dump_load_compatibility.py#L38-L45) starts Redis with TCP disabled and verifies pretty JSON over the Unix socket. The PR also records targeted manual coverage for both patched wheels in [review evidence](https://github.com/sonic-net/sonic-buildimage/pull/31351#discussion_r4817882535).\n\n### Validation and remaining gap\n\n- Older PR build [1298684](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1298684) produced 13 finished KVM plans, but the plan metadata did not provide immutable installed-image provenance and the new testcase had no Elastictest execution in the fixed history window.\n- The current [PR build 1299957](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1299957) had failures across several image/package jobs and was incomplete at the cutoff. The exposed evidence does not establish whether those failures are caused by this patch, the root Go lock gap, or infrastructure.\n- Complete exact-head Make and Bazel wheel tests, including Unix-only pretty dumps plus explicit TCP and non-pretty Unix cases, and reconcile the failed pipeline tasks before merge.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-05T01:09:44Z",
+        "review_author": "qiluo-msft"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-05T15:59:04Z",
+        "review_author": "ashutosh-agrawal"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-06T17:19:00Z",
+        "review_author": "ashutosh-agrawal"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T02:23:54Z",
+        "review_author": "qiluo-msft"
+    },
+    {
+        "number": 31351,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T02:23:54Z",
+        "latestReview_author": "qiluo-msft",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 31350,
         "repo": "sonic-buildimage",
         "comment_at": "2026-12-03T23:55:38Z",
@@ -1315,6 +2010,20 @@
         "comment_at": "2026-12-07T22:23:59Z",
         "comment_author": "mssonicbld",
         "comment_body": "Removed label(s):\n- `Request for 202611 Branch`: The matching `Tested for 202611 Branch` label is missing. This requirement also applies to manually added request labels.\n\nThis PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31350,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T04:42:17Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Added tested label(s): Tested for 202611 Branch. The corresponding branches are checked in the **Tested branch** section and have branch-specific test information in the **Test result** section of the PR description.\n\nAdded request label(s): Request for 202611 Branch. These branches are requested in the **Backport** section of the PR description, and their matching **Tested for** labels are now present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31350,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T04:52:31Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to 202611: https://github.com/sonic-net/sonic-buildimage/pull/31490"
     },
     {
         "number": 31350,
@@ -2262,6 +2971,241 @@
         "comment_at": "2026-12-06T20:28:29Z",
         "comment_author": "azure-pipelines",
         "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:05:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:05:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:06:10Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T12:54:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T12:54:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T08:28:31Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T08:28:46Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T20:48:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T20:48:59Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:13:47Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "This cherry pick PR has been opened for more than 3 days. The mssonicbld will attempt to retry.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:13:49Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:13:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:13:57Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1298784:\n\n\n\u2705Stage **Test**:\n- Job impacted-area-kvmtest-t1-lag by Elastictest: retried."
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T13:46:16Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31301,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T13:46:34Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T22:06:36Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T22:06:46Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T22:07:05Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T22:53:32Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T22:53:48Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:32:01Z",
+        "comment_author": "StormLiangMS",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:32:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T08:32:07Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "No failed(or canceled) stages or jobs found in the most recent build 1296971."
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:04:07Z",
+        "comment_author": "lunyue-ms",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T23:09:50Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 2 changed files have qualified approval** for head commit `6309fb00d6a51e3d0251f17c9d1748887a3bc8e3`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/files/build/versions-public/dockers/sonic-slave-trixie/</code> | 1 | <code>/files/build/versions-public/dockers/sonic-slave-trixie/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/rules/</code> | 1 | <code>/rules/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/046610787548551e0deddb79ab698cfe4981a191/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T00:29:43Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**2 of 2 changed files have qualified approval** for head commit `6309fb00d6a51e3d0251f17c9d1748887a3bc8e3`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @stormliangms.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/files/build/versions-public/dockers/sonic-slave-trixie/</code> | 1 | <code>/files/build/versions-public/dockers/sonic-slave-trixie/</code> | Approved | - | 0 | - |\n| <code>/rules/</code> | 1 | <code>/rules/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/046610787548551e0deddb79ab698cfe4981a191/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T00:35:03Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:6309fb00d6a51e3d0251f17c9d1748887a3bc8e3 -->\nMerge risk assessment requested for head commit `6309fb00d6a51e3d0251f17c9d1748887a3bc8e3`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T00:42:50Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b1750b7a8e52067e0add3ec:6309fb00d6a51e3d0251f17c9d1748887a3bc8e3 -->\n## Merge-risk assessment\n\n**Risk: medium. Recommendation: Validate before merge.** This assessment covers [head `6309fb00d6a51e3d0251f17c9d1748887a3bc8e3`](https://github.com/sonic-net/sonic-buildimage/commit/6309fb00d6a51e3d0251f17c9d1748887a3bc8e3) against `master`.\n\n| Evidence | Assessment |\n|---|---|\n| [Pinned diff](https://github.com/sonic-net/sonic-buildimage/pull/31299/files) | Trixie FIPS only: the bundle changes to `1.8.0-24-gd744cf2-4` and FIPS Go changes to `1.26.10-1+fips`; Bookworm/Bullseye pins and production source are unchanged. |\n| [Exact CI merge](https://github.com/sonic-net/sonic-buildimage/commit/9825a2f96d603c84ac2948769476ef810926145f) | Build `1296971` tested a merge containing the assessed head; the image jobs and 13 impacted-area KVM checks reported success. The recorded plans had no FIPS-specific hardware or provider validation. |\n| [Author verification scope](https://github.com/sonic-net/sonic-buildimage/pull/31299) | Provider activation, `tests/fips/test_fips.py`, and long-session TLS memory behavior remain author-reported/pending rather than independently verified here. |\n\n**Confidence: Medium.** The changed scope and tested merge provenance are direct, but the FIPS-enabled image/package-to-runtime chain and provider-only behavior are not independently demonstrated.\n\n### Remaining validation\n\n- Build an immutable Trixie FIPS image containing this head and the required host-services revision.\n- Verify provider activation, FIPS stats, Go TLS services, and the reported long-session memory behavior on representative hardware.\n- Preserve the current qualified-approval and unrelated labels; this assessment does not approve or merge the PR.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-04T22:55:31Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-07T23:09:37Z",
+        "review_author": "lunyue-ms"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T00:29:30Z",
+        "review_author": "StormLiangMS"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-04T22:55:31Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-07T23:09:37Z",
+        "latestReview_author": "lunyue-ms",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31299,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T00:29:30Z",
+        "latestReview_author": "StormLiangMS",
+        "latestReview_state": "APPROVED"
     },
     {
         "number": 31294,
@@ -3950,6 +4894,13 @@
     {
         "number": 31238,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T16:53:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to msft-202607: https://github.com/Azure/sonic-buildimage-msft/pull/3658"
+    },
+    {
+        "number": 31238,
+        "repo": "sonic-buildimage",
         "review_at": "2026-12-01T18:59:22Z",
         "review_author": "copilot-pull-request-reviewer"
     },
@@ -4251,6 +5202,89 @@
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-12-02T17:51:40Z",
         "latestReview_author": "thisptr-sh",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:43:32Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:43:41Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:43:56Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:44:00Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "This PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:44:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:44:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T06:32:00Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 1 changed files have qualified approval** for head commit `58766e2f1f84d89446955281359927fc0c589074`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/mellanox/</code> | 1 | <code>/platform/mellanox/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/4156c61e35890eb8945eac81eec88cc3a5f82828/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T21:40:59Z",
+        "comment_author": "dgsudharsan",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T17:28:11Z",
+        "comment_author": "dgsudharsan",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T06:00:14Z",
+        "comment_author": "dgsudharsan",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-01T06:31:48Z",
+        "review_author": "liat-grozovik"
+    },
+    {
+        "number": 31226,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-01T06:31:48Z",
+        "latestReview_author": "liat-grozovik",
         "latestReview_state": "APPROVED"
     },
     {
@@ -4859,6 +5893,240 @@
         "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
     },
     {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T23:57:53Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T23:58:03Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T23:58:18Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T19:35:50Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T21:24:24Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**3 of 5 changed files have qualified approval** for head commit `0aeece1041e96536946727520b21b6f70031e995`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/nvidia-bluefield/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n| <code>/platform/nvidia-bluefield/mlxbf-pka/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n| <code>/platform/nvidia-bluefield/recipes/</code> | 2 | <code>/platform/nvidia-bluefield/recipes/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/nvidia-bluefield/tests/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3ba7215f644f6487fca683da96e524bdeb100380/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T22:28:35Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**3 of 5 changed files have qualified approval** for head commit `0aeece1041e96536946727520b21b6f70031e995`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/nvidia-bluefield/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n| <code>/platform/nvidia-bluefield/mlxbf-pka/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n| <code>/platform/nvidia-bluefield/recipes/</code> | 2 | <code>/platform/nvidia-bluefield/recipes/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/nvidia-bluefield/tests/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell | 0.7148 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3ba7215f644f6487fca683da96e524bdeb100380/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:11:24Z",
+        "comment_author": "judsonwilson-nvidia",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:11:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:11:31Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "No Azure DevOps builds found for sonic-net/sonic-buildimage#31210."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:34:12Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**5 of 5 changed files have qualified approval** for head commit `0aeece1041e96536946727520b21b6f70031e995`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/nvidia-bluefield/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell, @oleksandrivantsiv | 1.4532 | - |\n| <code>/platform/nvidia-bluefield/mlxbf-pka/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell, @oleksandrivantsiv | 1.4532 | - |\n| <code>/platform/nvidia-bluefield/recipes/</code> | 2 | <code>/platform/nvidia-bluefield/recipes/</code> | Approved | @oleksandrivantsiv | 0.6752 | - |\n| <code>/platform/nvidia-bluefield/tests/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Approved | @gpunathilell, @oleksandrivantsiv | 1.4532 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/3ba7215f644f6487fca683da96e524bdeb100380/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:51:41Z",
+        "comment_author": "judsonwilson-nvidia",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T19:52:17Z",
+        "comment_author": "judsonwilson-nvidia",
+        "comment_body": "/azpw retry\n"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:02:04Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:02:06Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "No Azure DevOps builds found for sonic-net/sonic-buildimage#31210."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:11:04Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:0aeece1041e96536946727520b21b6f70031e995 -->\nMerge risk assessment requested for head commit `0aeece1041e96536946727520b21b6f70031e995`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:31:50Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:32:06Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:38:36Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b107b5747b729e0b7b8fc53:0aeece1041e96536946727520b21b6f70031e995 -->\n## Elastictest merge-risk assessment\n\n**High merge risk \u2014 Validate before merge. \ud83d\udfe2 Confidence: High.** The category is driven by direct boot-firmware and installer impact, not by a confirmed source defect.\n\n- The pinned head [`0aeece1041e96536946727520b21b6f70031e995`](https://github.com/sonic-net/sonic-buildimage/commit/0aeece1041e96536946727520b21b6f70031e995) changes persistent BlueField boot state: [`platform.conf`](https://github.com/sonic-net/sonic-buildimage/blob/0aeece1041e96536946727520b21b6f70031e995/platform/nvidia-bluefield/platform.conf#L124-L196) automatically stages a different UEFI capsule, including downgrades, and deliberately lets the SONiC image install succeed when staging fails. A staged capsule also survives a later image-install failure. Regressions can affect DPU boot, recovery, or firmware/OS compatibility.\n- The same head updates BFSoC `14094` \u2192 `14161` and makes source builds fetch the PKA commit recorded by the BFSoC manifest. The pin is technically justified: upstream [`8008bdc0`](https://github.com/Mellanox/pka/commit/8008bdc0a5c9e3dae8d140f2e3c2f46a6b987b20) changed `pka_dev_register_shim()` incompatibly, while the manifest-selected [`624c279d`](https://github.com/Mellanox/pka/commit/624c279dee2f487bfeb9a861171b63cec3a82d77) predates that API change.\n- At the fixed cutoff (`2026-12-02T20:23:22Z`), no official pipeline had tested this exact head. The retained virtual run used CI merge [`15af2648`](https://github.com/sonic-net/sonic-buildimage/commit/15af2648e1dc782e9d43209557ad652dcf30efb6), built from older head [`62db7977`](https://github.com/sonic-net/sonic-buildimage/commit/62db7977382c89bf8600d3fae9c7fa5d8ea6a118). It contains the same installer-hook/test blobs but not the current BFSoC revision or PKA-build commits; 10 of 13 KVM plans were cancelled, and KVM VS/VPP cannot exercise BlueField BIOS staging. The author-reported SN4280 tests are useful but were not independently correlated to an immutable exact-head artifact.\n- A fresh exact-head pipeline started after the cutoff and is not counted as validation here. Before merge, require it to finish cleanly, including the `nvidia_bluefield` image and source-package path, then retain package/image provenance and run representative BlueField-3 sonic-to-sonic upgrade, downgrade, failure/recovery, reboot, and RTC rollover checks.\n\nNo actionable source defect was found in the reviewed diff; the residual risk is the critical firmware blast radius plus incomplete exact-head validation.\n\nMERGE_RISK=high"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:51:28Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T20:51:46Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T21:10:52Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:cdec230744a50a2e8b471e46160fe3d2ef4b1587 -->\nMerge risk assessment requested for head commit `cdec230744a50a2e8b471e46160fe3d2ef4b1587`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T21:13:40Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "@sonic-net/sonic-buildimage-maintainer, this Qualified-approval PR has high merge risk and will not be automatically merged. Please review and merge manually.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T21:30:56Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b10895c985f6a0b06bc0d30:cdec230744a50a2e8b471e46160fe3d2ef4b1587 -->\n## Elastictest merge-risk assessment\n\n**High merge risk \u2014 Validate before merge. \ud83d\udfe2 Confidence: High.** The category is driven by direct, persistent DPU boot-firmware and recovery impact, not by diff size.\n\n- The pinned head [`cdec230744a50a2e8b471e46160fe3d2ef4b1587`](https://github.com/sonic-net/sonic-buildimage/commit/cdec230744a50a2e8b471e46160fe3d2ef4b1587) automatically stages the new image's UEFI capsule during SONiC-to-SONiC installs. [`platform.conf`](https://github.com/sonic-net/sonic-buildimage/blob/cdec230744a50a2e8b471e46160fe3d2ef4b1587/platform/nvidia-bluefield/platform.conf#L124-L196) also stages downgrades, deliberately lets the image install succeed when staging fails, and leaves a successfully staged capsule pending even if the image install later fails. Regressions can therefore affect DPU boot, firmware/OS compatibility, and recovery.\n- The same head updates BFSoC `14094` \u2192 `14161` and makes source builds fetch the PKA commit recorded by the BFSoC manifest. The pin is technically justified: upstream [`8008bdc0`](https://github.com/Mellanox/pka/commit/8008bdc0a5c9e3dae8d140f2e3c2f46a6b987b20) changed `pka_dev_register_shim()` incompatibly, while the selected [`624c279d`](https://github.com/Mellanox/pka/commit/624c279dee2f487bfeb9a861171b63cec3a82d77) predates that change.\n- At the fixed cutoff (`2026-12-02T21:23:10Z`), exact-head [build `1294785`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1294785) was incomplete: the [`nvidia_bluefield` image job](https://github.com/sonic-net/sonic-buildimage/runs/143774433364) was still running, while the [PR cache-key completeness gate](https://github.com/sonic-net/sonic-buildimage/runs/143778142011) had failed. No current-build test plans were available. The author-reported SN4280 upgrade, downgrade, failure/recovery, RTC, and source-package tests are useful but were not independently tied to an immutable exact-head image artifact.\n\nBefore merge, resolve the cache-key gate, complete the exact-revision BlueField image/source-package build with immutable package/image provenance, and retain BlueField-3 hardware evidence for upgrade, downgrade, failed staging, failed image install after staging, reboot/application, and RTC rollover. No independent firmware-logic defect was confirmed, but the unresolved gate and incomplete exact-head validation block readiness.\n\nMERGE_RISK=high"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:43:43Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:43:58Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:51:08Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-02T23:51:22Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-05T17:55:04Z",
+        "comment_author": "dgsudharsan",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-06T17:35:02Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 5 changed files have qualified approval** for head commit `fefc11718f9981559287a016466889fceca140ae`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/nvidia-bluefield/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/nvidia-bluefield/mlxbf-pka/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/nvidia-bluefield/recipes/</code> | 2 | <code>/platform/nvidia-bluefield/recipes/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/nvidia-bluefield/tests/</code> | 1 | <code>/platform/nvidia-bluefield/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/833bd61be74db364f4896ef9761c5bf958d625f6/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-01T21:24:11Z",
+        "review_author": "gpunathilell"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-01T22:27:54Z",
+        "review_author": "dgsudharsan"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-02T19:33:51Z",
+        "review_author": "oleksandrivantsiv"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-06T17:33:28Z",
+        "review_author": "dgsudharsan"
+    },
+    {
+        "number": 31210,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-06T17:33:28Z",
+        "latestReview_author": "dgsudharsan",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 31208,
         "repo": "sonic-buildimage",
         "comment_at": "2026-11-30T21:13:38Z",
@@ -5116,6 +6384,122 @@
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-12-04T01:48:45Z",
         "latestReview_author": "eddieruan-sonic",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T18:08:19Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T18:08:28Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T18:08:44Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T03:41:24Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `dda4718bdc27ba1f5863614d49c284f16170ebeb`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/files/build_scripts/</code> | 1 | <code>/files/build_scripts/</code> | Approved | @chinmoy-nexthop | 0.6878 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/303d53d083b4b1d5f089adbedd092fd8137c97e2/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T04:09:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:dda4718bdc27ba1f5863614d49c284f16170ebeb -->\nMerge risk assessment requested for head commit `dda4718bdc27ba1f5863614d49c284f16170ebeb`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T04:25:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b0e4861985f6a0b06bc06fd:dda4718bdc27ba1f5863614d49c284f16170ebeb -->\n## Merge-risk assessment\n\n**Pinned revision:** [`dda4718bdc27ba1f5863614d49c284f16170ebeb`](https://github.com/sonic-net/sonic-buildimage/commit/dda4718bdc27ba1f5863614d49c284f16170ebeb) against [`303d53d083b4b1d5f089adbedd092fd8137c97e2`](https://github.com/sonic-net/sonic-buildimage/commit/303d53d083b4b1d5f089adbedd092fd8137c97e2)\n\n**Risk:** `medium`  \n**Recommendation:** **Validate before merge.**\n\n- The one-file change adds `smartmontools.service` to the Aspeed BMC service-exclusion set. The build filter removes its wants links and masks it, so the change is bounded to Aspeed BMC image service composition and system-readiness behavior.\n- The Aspeed ARM64 build check passed, but no candidate-image runtime test or revision-linked Aspeed BMC test plan was available. The PR's development-build experiment is author-reported rather than independent image validation.\n- Before merge, build and install the candidate Aspeed BMC image; verify `systemctl is-enabled smartmontools` is `masked`, system health reaches ready, and boot plus the remaining BMC services are unaffected.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T05:46:43Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "@sonic-net/sonic-buildimage-maintainer, @eharrison24, @lguohan, @qiluo-msft, @rlhui, @stormliangms, @tracey-li5, @xinliu-seattle, @yejianquan, @yijingyan2, @yxieca-admin, @zhangyanzhao, this Qualified-approval PR has medium merge risk. Please help approve the current head commit to allow automatic merging.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T17:37:01Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `dda4718bdc27ba1f5863614d49c284f16170ebeb`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/files/build_scripts/</code> | 1 | <code>/files/build_scripts/</code> | Approved | @chinmoy-nexthop | 0.6878 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/303d53d083b4b1d5f089adbedd092fd8137c97e2/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T22:17:55Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `dda4718bdc27ba1f5863614d49c284f16170ebeb`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/files/build_scripts/</code> | 1 | <code>/files/build_scripts/</code> | Approved | @chinmoy-nexthop | 0.6878 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/303d53d083b4b1d5f089adbedd092fd8137c97e2/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T01:12:37Z",
+        "comment_author": "oleksandrivantsiv",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T21:36:08Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to msft-202608: https://github.com/Azure/sonic-buildimage-msft/pull/3659"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-01T03:41:12Z",
+        "review_author": "chinmoy-nexthop"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-01T17:36:48Z",
+        "review_author": "oleksandrivantsiv"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-04T22:17:38Z",
+        "review_author": "judyjoseph"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-01T17:36:48Z",
+        "latestReview_author": "oleksandrivantsiv",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-04T22:17:38Z",
+        "latestReview_author": "judyjoseph",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31203,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-01T03:41:12Z",
+        "latestReview_author": "chinmoy-nexthop",
         "latestReview_state": "APPROVED"
     },
     {
@@ -6098,6 +7482,88 @@
         "comment_at": "2026-11-30T19:45:59Z",
         "comment_author": "azure-pipelines",
         "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T23:35:06Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T23:35:14Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T23:35:29Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T01:06:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Removed label(s):\n- `Request for 202611 Branch`: The matching `Tested for 202611 Branch` label is missing. This requirement also applies to manually added request labels.\n\nThis PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T01:10:45Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 2 changed files have qualified approval** for head commit `3fc6db4d4c3f9ad9461ed031b48c98a51d564da0`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/mellanox/platform-utils/mellanox_component_versions/</code> | 1 | <code>/platform/mellanox/platform-utils/mellanox_component_versions/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/mellanox/platform-utils/tests/</code> | 1 | <code>/platform/mellanox/platform-utils/tests/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/4c50f57e0af56559b154d9a562f900256529eb8b/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T01:19:47Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Removed label(s):\n- `Request for 202611 Branch`: The matching `Tested for 202611 Branch` label is missing. This requirement also applies to manually added request labels.\n\nThis PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T08:26:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Added tested label(s): Tested for 202611 Branch. The corresponding branches are checked in the **Tested branch** section and have branch-specific test information in the **Test result** section of the PR description.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T06:28:23Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 2 changed files have qualified approval** for head commit `3fc6db4d4c3f9ad9461ed031b48c98a51d564da0`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/platform/mellanox/platform-utils/mellanox_component_versions/</code> | 1 | <code>/platform/mellanox/platform-utils/mellanox_component_versions/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/platform/mellanox/platform-utils/tests/</code> | 1 | <code>/platform/mellanox/platform-utils/tests/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/4c50f57e0af56559b154d9a562f900256529eb8b/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-27T01:09:23Z",
+        "review_author": "keboliu"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T06:28:11Z",
+        "review_author": "liat-grozovik"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-11-27T01:09:23Z",
+        "latestReview_author": "keboliu",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 31132,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T06:28:11Z",
+        "latestReview_author": "liat-grozovik",
+        "latestReview_state": "APPROVED"
     },
     {
         "number": 31129,
@@ -8945,6 +10411,13 @@
     {
         "number": 30913,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T09:22:38Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to 202611: https://github.com/sonic-net/sonic-buildimage/pull/31499"
+    },
+    {
+        "number": 30913,
+        "repo": "sonic-buildimage",
         "review_at": "2026-11-28T19:47:07Z",
         "review_author": "abelamit"
     },
@@ -9118,6 +10591,319 @@
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-11-20T17:16:55Z",
         "latestReview_author": "bingwang-ms",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-19T03:48:34Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-19T03:48:43Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-19T03:49:00Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-20T00:21:55Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "Seems ipv6 test failed, not related with my change, will re-trigger it.\r\n```bash\r\nTest plan id: 6aff31bf023080bc2a3972f1, status: EXECUTING, expected_status: EXECUTING, progress: 0.00%, elapsed: 7340 seconds\r\nTest plan id: 6aff31bf023080bc2a3972f1, status: FAILED, expected_status: EXECUTING, elapsed: 7400 seconds\r\nTest summary:\r\n{\r\n    \"errors\": 0,\r\n    \"failures\": 3,\r\n    \"skipped\": 3748,\r\n    \"tests\": 4564,\r\n    \"times\": 67239.981,\r\n    \"xfails\": 23,\r\n    \"passes\": 813,\r\n    \"err_msg\": [],\r\n    \"warn_msg\": [],\r\n    \"tests_ignore_retries\": 4544,\r\n    \"passes_ignore_retries\": 797,\r\n    \"errors_ignore_retries\": 0,\r\n    \"failures_ignore_retries\": 1,\r\n    \"times_ignore_retries\": 65002.68499999999\r\n}\r\nError type: RUN_TEST_CASE_FAILED\r\nError message: ip/test_mgmt_ipv6_only.py|||2 failed for RUN_TEST_CASE_FAILED, stop whole test plan\r\n```"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-20T00:22:04Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-20T00:22:07Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-20T00:22:09Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "No failed(or canceled) jobs found in completed stages. Only failed(or canceled) jobs in completed stages can be retried.\n\nStages in progress: Test. Please wait for the stages to complete and then retry again."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T05:41:45Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T05:41:48Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T05:41:51Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1280971:\n\n\n\u2705Stage **Test**:\n- Job impacted-area-kvmtest-t2 by Elastictest: retried.\n- Job impacted-area-kvmtest-t0-vpp by Elastictest: retried."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T06:21:03Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 4 changed files have qualified approval** for head commit `2fa2da16a5e8d4c3e35229722dd7f18e49269e57`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/device/mellanox/x86_64-nvidia_sn6600_ld-r0/Mellanox-SN6600_LD-V320P48C2/</code> | 2 | <code>/device/mellanox/x86_64-nvidia_sn6600_ld-r0/Mellanox-SN6600_LD-V320P48C2/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/device/mellanox/x86_64-nvidia_sn6600_ld-r0/Mellanox-SN6600_LD-V512C2/</code> | 2 | <code>/device/mellanox/x86_64-nvidia_sn6600_ld-r0/Mellanox-SN6600_LD-V512C2/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/4a656cfe280c6aefde07e781fd0782b3a9ba3cdc/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T09:43:39Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-24T09:43:57Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-25T06:31:10Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "Failure seems not related with my change:\r\n```\r\nError message: tacacs/test_authorization.py|||2 failed for RUN_TEST_CASE_FAILED, stop whole test plan\r\nOperation failed with exception: Exception('Test plan id: 6b06353f6708a5add452f756, status: FAILED, result: FAILED, Elapsed 7406 seconds. Check https://elastictest.org/scheduler/testplan/6b06353f6708a5add452f756 for test plan status')\r\nTest plan 6b06353f6708a5add452f756 failed in Run_Test step, total failure count: 1\r\nAll testplan failed, cancel following steps\r\n\r\n##[error]Bash exited with code '3'.\r\nFinishing: Run test\r\n```"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-25T07:09:14Z",
+        "comment_author": "sakshamkhurana21",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-25T07:09:17Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-25T07:09:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1286220:\n\n\n\u2705Stage **Test**:\n- Job impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL]: skipped (optional job and does not block the PR merge).\n- Job impacted-area-kvmtest-t0 by Elastictest: retried."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-25T17:11:57Z",
+        "comment_author": "liat-grozovik",
+        "comment_body": "@StormLiangMS can you please help to sort the ms_conflict? tried to run it few times already"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T00:00:56Z",
+        "comment_author": "yijingyan2",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T00:05:32Z",
+        "comment_author": "sakshamkhurana21",
+        "comment_body": "Hi @jianyuewu @liat-grozovik the conflict blocker has been resolved "
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T01:00:03Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "@sakshamkhurana21 Thank you~"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T02:57:16Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T02:57:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T02:57:21Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "The following failed(or canceled) jobs were not retried:\n- impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL]\n\nJob impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL] is an optional job and does not block the PR merge, so it will not be retried."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T12:00:37Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T12:00:40Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T12:00:42Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "The following failed(or canceled) jobs were not retried:\n- impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL]\n\nJob impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL] is an optional job and does not block the PR merge, so it will not be retried."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T02:50:16Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T02:50:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T02:50:21Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "The following failed(or canceled) jobs were not retried:\n- impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL]\n\nJob impacted-area-kvmtest-dualtor-vpp by Elastictest [OPTIONAL] is an optional job and does not block the PR merge, so it will not be retried."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T02:52:40Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "Still fail in this test, will wait for test fix:\r\nError message: arp/test_arp_dualtor.py|||2 failed for RUN_TEST_CASE_FAILED, stop whole test plan\r\nOperation failed with exception: Exception('Test plan id: 6b06364b023080bc2a3983d0, status: FAILED, result: FAILED, Elapsed 9870 seconds. Check https://elastictest.org/scheduler/testplan/6b06364b023080bc2a3983d0 for test plan status')\r\nTest plan 6b06364b023080bc2a3983d0 failed in Run_Test step, total failure count: 1\r\nAll testplan failed, cancel following steps\r\n"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T03:06:57Z",
+        "comment_author": "sakshamkhurana21",
+        "comment_body": "Hi @jianyuewu , the failing test case has been xfailed on master so if you close and reopen the PR the updated ref should run and the checker should pass. Since this checker is optional as of now, this should not be a blocker to merge the PR in. "
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T05:24:55Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T05:25:09Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T05:25:11Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "> Hi @jianyuewu , the failing test case has been xfailed on master so if you close and reopen the PR the updated ref should run and the checker should pass. Since this checker is optional as of now, this should not be a blocker to merge the PR in.\r\n\r\n@sakshamkhurana21 Thanks for the hint, I re-open the PR to run the checker again."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-30T22:46:33Z",
+        "comment_author": "Sourabh-Kumar7",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-01T01:27:10Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "\r\n/azpw ms_conflict\r\n\r\n"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T10:21:15Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "@kperumalbfn Could you help review the change and solve the ms_conflict? Thanks."
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-04T22:06:34Z",
+        "comment_author": "Sourabh-Kumar7",
+        "comment_body": "/azpw ms_conflict\r\n"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-07T20:39:13Z",
+        "comment_author": "Sourabh-Kumar7",
+        "comment_body": "@Pterosaur could you pls help review this PR? thanks"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T05:41:29Z",
+        "comment_author": "jianyuewu",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-24T06:20:52Z",
+        "review_author": "stephenxs"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T06:27:24Z",
+        "review_author": "liat-grozovik"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-11-24T06:20:52Z",
+        "latestReview_author": "stephenxs",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 30895,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T06:27:24Z",
+        "latestReview_author": "liat-grozovik",
         "latestReview_state": "APPROVED"
     },
     {
@@ -11025,6 +12811,13 @@
     {
         "number": 30767,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T20:10:21Z",
+        "comment_author": "ronan-nexthop",
+        "comment_body": "@wsycqyz manual cherry-pick for 202611: https://github.com/sonic-net/sonic-buildimage/pull/31518"
+    },
+    {
+        "number": 30767,
+        "repo": "sonic-buildimage",
         "review_at": "2026-11-30T03:46:05Z",
         "review_author": "sarabjeetsingh1509"
     },
@@ -11351,6 +13144,20 @@
         "comment_at": "2026-12-04T04:37:00Z",
         "comment_author": "mssonicbld",
         "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**40 of 42 changed files have qualified approval** for head commit `86d4b476f28738efa35f9c93992eff2d661b8224`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/device/nexthop/x86_64-nexthop_4240l_64r-r1042/</code> | 15 | <code>/device/nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.2419 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/device/nexthop/x86_64-nexthop_4240l_64r-r1042/NH-4240L/</code> | 13 | <code>/device/nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.2419 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/device/nexthop/x86_64-nexthop_4240l_64r-r1042/pddf/</code> | 3 | <code>/device/nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.2419 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/device/nexthop/x86_64-nexthop_4240l_64r-r1042/plugins/</code> | 1 | <code>/device/nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.2419 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/</code> | 2 | <code>/platform/broadcom/</code> | Awaiting qualified approval | @gordon-nexthop | 0.1257 | - |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/debian/</code> | 3 | <code>/platform/broadcom/sonic-platform-modules-nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.0984 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/nh-4240l/etc/modprobe.d/</code> | 1 | <code>/platform/broadcom/sonic-platform-modules-nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.0984 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/nh-4240l/etc/systemd/system/syncd.service.d/</code> | 1 | <code>/platform/broadcom/sonic-platform-modules-nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.0984 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/nh-4240l/utils/</code> | 1 | <code>/platform/broadcom/sonic-platform-modules-nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 1.0984 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/test/unit/</code> | 1 | <code>/platform/broadcom/sonic-platform-modules-nexthop/test/unit/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 0.7437 | @sonic-net/sonic-nexthop-maintainer |\n| <code>/platform/broadcom/sonic-platform-modules-nexthop/test/unit/nexthop/</code> | 1 | <code>/platform/broadcom/sonic-platform-modules-nexthop/test/unit/nexthop/</code> | Approved | @gordon-nexthop, @lotus-nexthop | 0.7611 | @sonic-net/sonic-nexthop-maintainer |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/333a2b6e7b00075443001a761a357c4030ae5eb6/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30725,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T19:53:23Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Removed label(s):\n- `Request for 202611 Branch`: The matching `Tested for 202611 Branch` label is missing. This requirement also applies to manually added request labels.\n\nThis PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30725,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T19:58:20Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Added tested label(s): Tested for 202611 Branch. The corresponding branches are checked in the **Tested branch** section and have branch-specific test information in the **Test result** section of the PR description.\n\nAdded request label(s): Request for 202611 Branch. These branches are requested in the **Backport** section of the PR description, and their matching **Tested for** labels are now present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
     },
     {
         "number": 30725,
@@ -11904,6 +13711,13 @@
     {
         "number": 30562,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T09:21:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to 202611: https://github.com/sonic-net/sonic-buildimage/pull/31498"
+    },
+    {
+        "number": 30562,
+        "repo": "sonic-buildimage",
         "review_at": "2026-11-05T22:46:12Z",
         "review_author": "nazariig"
     },
@@ -12155,6 +13969,181 @@
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-11-26T00:54:07Z",
         "latestReview_author": "Ryangwaite",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-28T07:00:33Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-28T07:00:33Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-28T07:00:53Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-28T07:01:32Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "This PR requests backports for branch(es): 202605, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202605\n\n### Tested branch\n- [x] 202605\n\n### Test result\n202605: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-28T18:59:53Z",
+        "comment_author": "zjswhhh",
+        "comment_body": "Can you confirm whether the O32V192 breakout configuration can also be supported on the non-B `DCS-7060X6-64PE` platform (`x86_64-arista_7060x6_64pe`)?\n\nOur test DUTs are the non-B model, while this PR adds `Arista-7060X6-64PE-B-O32V192` only under `x86_64-arista_7060x6_64pe_b`. The platform definitions have identical port/lane mappings and share the Tomahawk5 implementation, but use different CPU-board support (Shearwater versus Redstart).\n\nCan the new port/breakout and Broadcom configuration be reused under the non-B platform while retaining its existing platform drivers, or are additional hardware-specific changes required? If supported, could you also add the corresponding non-B HWSKU so we can qualify the 32x400G + 192x200G layout on these DUTs?"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-29T22:33:21Z",
+        "comment_author": "zjswhhh",
+        "comment_body": "Hi @dhanasekar-arista - also I don't see the buffer files? are we planning to use the defaults? "
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-03T06:34:44Z",
+        "comment_author": "dhanasekar-arista",
+        "comment_body": "> Can you confirm whether the O32V192 breakout configuration can also be supported on the non-B `DCS-7060X6-64PE` platform (`x86_64-arista_7060x6_64pe`)?\r\n> \r\n> Our test DUTs are the non-B model, while this PR adds `Arista-7060X6-64PE-B-O32V192` only under `x86_64-arista_7060x6_64pe_b`. The platform definitions have identical port/lane mappings and share the Tomahawk5 implementation, but use different CPU-board support (Shearwater versus Redstart).\r\n> \r\n> Can the new port/breakout and Broadcom configuration be reused under the non-B platform while retaining its existing platform drivers, or are additional hardware-specific changes required? If supported, could you also add the corresponding non-B HWSKU so we can qualify the 32x400G + 192x200G layout on these DUTs?\r\n\r\nAs discussed offline, non-B HwSKU is not a requirement any longer."
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-03T06:35:34Z",
+        "comment_author": "dhanasekar-arista",
+        "comment_body": "> Hi @dhanasekar-arista - also I don't see the buffer files? are we planning to use the defaults?\r\n\r\nCustomer will discuss with SDK vendor and provide the appropriate buffer configurations."
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T14:40:07Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T14:40:27Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-26T14:41:23Z",
+        "comment_author": "dhanasekar-arista",
+        "comment_body": "Minigraph changes are not requires in this PR , ive removed them. @zjswhhh @Ndancejic please provide your approval again.\n"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-11-27T03:15:30Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 5 changed files have qualified approval** for head commit `ce007ef00e7e5e3786770ca80d98d442fa762086`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/device/arista/x86_64-arista_7060x6_64pe_b/Arista-7060X6-64PE-B-O32V192/</code> | 5 | <code>/device/arista/x86_64-arista_7060x6_64pe_b/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/9e0a66884719fbe7566fda4cc9f4c40f73cf25db/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-03T03:33:01Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-03T03:33:19Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T04:14:02Z",
+        "comment_author": "dhanasekar-arista",
+        "comment_body": "/azpw ms_conflict"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T05:54:51Z",
+        "comment_author": "dhanasekar-arista",
+        "comment_body": "@StormLiangMS @zjswhhh all checks have passed, lets merge this."
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T22:31:58Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**5 of 5 changed files have qualified approval** for head commit `5b3231fa4d730198e10c6009318edac811c5261a`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @stormliangms.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/device/arista/x86_64-arista_7060x6_64pe_b/Arista-7060X6-64PE-B-O32V192/</code> | 5 | <code>/device/arista/x86_64-arista_7060x6_64pe_b/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-buildimage/pr_reviewer-by-files.yml)\n[CODEOWNERS](https://github.com/sonic-net/sonic-buildimage/blob/c272cdd171c4c6d6641b84c6b9ca5ecfc2534a1f/.github/CODEOWNERS)\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-10-28T18:52:23Z",
+        "review_author": "Ndancejic"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-10-28T21:14:39Z",
+        "review_author": "zjswhhh"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-03T06:38:00Z",
+        "review_author": "dhanasekar-arista"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-10T21:28:53Z",
+        "review_author": "zjswhhh"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-26T14:25:17Z",
+        "review_author": "dhanasekar-arista"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-11-27T03:15:20Z",
+        "review_author": "zjswhhh"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T22:31:45Z",
+        "review_author": "StormLiangMS"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-11-27T03:15:20Z",
+        "latestReview_author": "zjswhhh",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 30412,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T22:31:45Z",
+        "latestReview_author": "StormLiangMS",
         "latestReview_state": "APPROVED"
     },
     {
@@ -13555,6 +15544,13 @@
     {
         "number": 29997,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T09:20:56Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to 202611: https://github.com/sonic-net/sonic-buildimage/pull/31497"
+    },
+    {
+        "number": 29997,
+        "repo": "sonic-buildimage",
         "review_at": "2026-10-07T10:04:43Z",
         "review_author": "etrykoz-nvda"
     },
@@ -13734,6 +15730,13 @@
     {
         "number": 29939,
         "repo": "sonic-buildimage",
+        "comment_at": "2026-12-08T07:07:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Cherry-pick PR to msft-202607: https://github.com/Azure/sonic-buildimage-msft/pull/3657"
+    },
+    {
+        "number": 29939,
+        "repo": "sonic-buildimage",
         "review_at": "2026-12-01T17:39:46Z",
         "review_author": "copilot-pull-request-reviewer"
     },
@@ -13853,6 +15856,87 @@
         "number": 29836,
         "repo": "sonic-buildimage",
         "latestReview_at": "2026-10-05T07:09:21Z",
+        "latestReview_author": "abelamit",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-09-29T15:39:39Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-09-29T15:39:48Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-09-29T15:40:07Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-09-29T15:44:51Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run Azure.sonic-buildimage"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-09-29T15:45:06Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "comment_at": "2026-10-14T21:57:14Z",
+        "comment_author": "liat-grozovik",
+        "comment_body": "@yxieca this is must for 202605 please merge it"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-10-05T07:09:28Z",
+        "review_author": "abelamit"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-10-14T21:57:22Z",
+        "review_author": "liat-grozovik"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "review_at": "2026-12-08T00:06:19Z",
+        "review_author": "Pterosaur"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-12-08T00:06:19Z",
+        "latestReview_author": "Pterosaur",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-10-14T21:57:22Z",
+        "latestReview_author": "liat-grozovik",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 29835,
+        "repo": "sonic-buildimage",
+        "latestReview_at": "2026-10-05T07:09:28Z",
         "latestReview_author": "abelamit",
         "latestReview_state": "APPROVED"
     },
