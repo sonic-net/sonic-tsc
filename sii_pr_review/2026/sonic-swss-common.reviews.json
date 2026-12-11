@@ -261,6 +261,240 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-04T06:18:18Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-04T06:18:28Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-04T06:18:42Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-07T16:10:28Z",
+        "comment_author": "ashutosh-agrawal",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-07T16:10:32Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-07T16:10:35Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1296455:\n\n\n\u2705Stage **Test**:\n- Job vstest: retried."
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-07T22:05:00Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-07T22:05:17Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T00:15:02Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T00:15:17Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T02:16:57Z",
+        "comment_author": "qiluo-msft",
+        "comment_body": "C++ ABI compatibility isn't a requirement for swss-common. buildimage rebuilds everything from source. the `syncd-vs` mismatch comes from the sonic-swss PR pipeline taking `syncd-vs` from the latest sairedis master run, and sonic-net/sonic-swss#5260 fixes that by building sairedis in the same run. so drop the ABI overloads here (`linkToDb*`, `WarmStart::initialize`, the `#ifdef SWIG` split) and keep the logger change that stops the `p4orch_tests` abort? wdyt?\n"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T15:19:12Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T15:19:22Z",
+        "comment_author": "ashutosh-agrawal",
+        "comment_body": "@qiluo-msft I dropped the ABI overloads and kept the logger fix in `d2e56bb`.\n\nI rebuilt SWSS Common in Trixie and ran a focused logger fixture with the P4Orch test doubles. On master it aborted while looking for `database_config.json` (exit 134). With the logger-only change it exited 0. I also checked both logger paths with Redis ACLs enabled. The default connection applied the settings locally, and explicit writer authentication saved them to Redis.\n\nCould you review the updated diff? [Your original comment](https://github.com/sonic-net/sonic-swss-common/pull/1338#issuecomment-7503148917)\n"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T15:19:31Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T22:01:07Z",
+        "comment_author": "ashutosh-agrawal",
+        "comment_body": "/azpw retry"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T22:01:52Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T22:01:54Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Retrying failed(or canceled) stages in build 1300872:\n\n\n\u2705Stage **Test**:\n- Job vstest: retried."
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "review_at": "2026-12-10T23:49:32Z",
+        "review_author": "qiluo-msft"
+    },
+    {
+        "number": 1338,
+        "repo": "sonic-swss-common",
+        "latestReview_at": "2026-12-10T23:49:32Z",
+        "latestReview_author": "qiluo-msft",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-02T08:44:37Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-02T08:44:46Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-02T08:45:01Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T05:54:12Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 3 changed files have qualified approval** for head commit `ef2f6b726f5afa6d59f0ba765ed19cc2db77c7f1`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/common/</code> | 2 | <code>/common/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/tests/</code> | 1 | <code>/tests/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-swss-common/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-08T06:45:58Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**0 of 3 changed files have qualified approval** for head commit `ef2f6b726f5afa6d59f0ba765ed19cc2db77c7f1`.\n\nThis PR does not yet meet the qualified-approval requirement for auto-merge. The `Qualified-approval` label is applied only when all changed folders have qualified approval.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/common/</code> | 2 | <code>/common/</code> | Awaiting qualified approval | - | 0 | - |\n| <code>/tests/</code> | 1 | <code>/tests/</code> | Awaiting qualified approval | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-swss-common/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-09T06:17:48Z",
+        "comment_author": "xixuej",
+        "comment_body": "Hi @lolyu , we also observed the same issue in 202611 images, can you please ensure this fix is included in 202611?"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-09T06:36:02Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Removed label(s):\n- `Request for 202611 Branch`: The matching `Tested for 202611 Branch` label is missing. This requirement also applies to manually added request labels.\n\nThis PR requests backports for branch(es): 202611, but is missing required test information.\n\n**Update the PR description, not a PR comment:**\n1. List each requested branch under **Backport**.\n2. After testing on each branch, tick its checkbox (`- [x]`) under **Tested branch**. An unchecked box (`- [ ]`) does not count.\n3. Under **Test result**, start a separate entry with each branch number, followed by its test evidence on the same line or the following lines, such as a test-run link or a summary with logs. A branch number alone, placeholders, and results for another branch do not count.\n\nPlease make sure you have done all three steps above.\nExample format for the branches above (replace every placeholder with your actual test evidence; only check branches you have tested):\n```markdown\n### Backport\n202611\n\n### Tested branch\n- [x] 202611\n\n### Test result\n202611: <link to test results or summary with logs>\n```\n\nKeep this information outside HTML comments (`<!-- ... -->`) so it can be read.\nAfter you save the PR description, I will check it again and add the matching `Tested for <branch> Branch` labels first, then the `Request for <branch> Branch` labels. Request labels remain blocked until their matching tested labels are present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-09T06:36:29Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Added tested label(s): Tested for 202611 Branch. The corresponding branches are checked in the **Tested branch** section and have branch-specific test information in the **Test result** section of the PR description.\n\nAdded request label(s): Request for 202611 Branch. These branches are requested in the **Backport** section of the PR description, and their matching **Tested for** labels are now present.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "comment_at": "2026-12-11T01:48:44Z",
+        "comment_author": "dgsudharsan",
+        "comment_body": "@wsycqyz  Can you please approve this cherry-pick? This is a critical fix"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "review_at": "2026-12-02T08:47:21Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "review_at": "2026-12-08T05:54:00Z",
+        "review_author": "yxieca"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "review_at": "2026-12-08T06:45:53Z",
+        "review_author": "deepak-singhal0408"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "latestReview_at": "2026-12-02T08:47:21Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "latestReview_at": "2026-12-08T05:54:00Z",
+        "latestReview_author": "yxieca",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 1337,
+        "repo": "sonic-swss-common",
+        "latestReview_at": "2026-12-08T06:45:53Z",
+        "latestReview_author": "deepak-singhal0408",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 1335,
         "repo": "sonic-swss-common",
         "comment_at": "2026-12-01T18:35:42Z",

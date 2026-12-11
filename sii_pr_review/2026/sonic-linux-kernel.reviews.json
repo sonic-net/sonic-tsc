@@ -28,6 +28,74 @@
         "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
     },
     {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-06T04:40:06Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-06T04:40:15Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-06T04:40:24Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-09T07:39:05Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**4 of 4 changed files have qualified approval** for head commit `3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @yxieca.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 2 | <code>/</code> | Approved | - | 0 | - |\n| <code>/.github/workflows/</code> | 2 | <code>/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-linux-kernel/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-09T07:43:38Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187 -->\nMerge risk assessment requested for head commit `3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "comment_at": "2026-12-09T07:48:12Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b1906aa81e1c891ac193ead:3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187 -->\n## Merge risk assessment\n\n**Risk: medium. Confidence: High. Recommendation: Validate before merge.** Assessed [PR #683](https://github.com/sonic-net/sonic-linux-kernel/pull/683) at [head `3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187`](https://github.com/sonic-net/sonic-linux-kernel/commit/3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187).\n\n- **Scope:** [`merge-queue.yml`](https://github.com/sonic-net/sonic-linux-kernel/blob/3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187/.github/workflows/merge-queue.yml#L1-L37) adds a merge-group Bazel gate; [`bazel.yml`](https://github.com/sonic-net/sonic-linux-kernel/blob/3eb5f41b1d100b8341f32fa2ebbe969a6d0ea187/.github/workflows/bazel.yml#L1-L7) becomes reusable; and [`azure-pipelines.yml`](https://github.com/sonic-net/sonic-linux-kernel/blob/3eb5f41b1d100b8341f32fa2ebbe969a6d0ea2f1/azure-pipelines.yml#L16-L92) skips legacy Build stages on `gh-readonly-queue/master/*` while publishing an agentless acknowledgement. No kernel source, package, or submodule content changes.\n- **Validation:** [Azure build `1298175`](https://dev.azure.com/mssonic/build/_build/results?buildId=1298175) succeeded on merge commit [`cf5a751eebe460eef259abbe80bed157479dd293`](https://github.com/sonic-net/sonic-linux-kernel/commit/cf5a751eebe460eef259abbe80bed157479dd293), which merges the assessed head. The PR checks passed across VS, ARM64/ARMHF, Aspeed, Pensando, secure-boot, source/cache, install, and unit lanes; the ordinary PR event's merge-queue Bazel job was intentionally skipped.\n- **Gap/mitigation:** no real `merge_group` execution or deployed branch-protection/ruleset evaluation was available. The queue path intentionally omits legacy Azure builds/tests, so before activation verify on a combined SHA that the reusable Bazel workflow fails closed for failure/cancel/skip/missing results, all existing required app-bound checks acknowledge the same SHA, and the documented timeout and queue-ref rules are effective. The buildimage pin for `src/sonic-linux-kernel` remains [`966f3fa27cb8298fd6875fe7b538c9ecb392284f`](https://github.com/sonic-net/sonic-buildimage/tree/4400f65166240be10e47b5e8aaddc620116272d1), so this PR has no runtime image integration evidence to claim.\n\n`MERGE_RISK=medium`"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "review_at": "2026-12-06T04:43:58Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "review_at": "2026-12-09T07:35:52Z",
+        "review_author": "yxieca"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "latestReview_at": "2026-12-06T04:43:58Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 683,
+        "repo": "sonic-linux-kernel",
+        "latestReview_at": "2026-12-09T07:35:52Z",
+        "latestReview_author": "yxieca",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 681,
         "repo": "sonic-linux-kernel",
         "comment_at": "2026-12-03T00:11:44Z",
