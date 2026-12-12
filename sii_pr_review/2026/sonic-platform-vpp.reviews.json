@@ -272,6 +272,324 @@
         "latestReview_state": "APPROVED"
     },
     {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-02T21:18:31Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-02T21:18:40Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-02T21:18:52Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-02T21:20:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-02T21:20:56Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T13:35:22Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T13:35:34Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:11:50Z",
+        "comment_author": "AkeelAli",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:11:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:11:55Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Could not retry Azure DevOps build 1296683 because its timeline could not be read. No stages were retried. Please try again later or ask a repository maintainer to check the bot's Azure DevOps access and logs."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:14:46Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:14:57Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:52:48Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T14:53:00Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T19:32:41Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-04T19:32:51Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-08T17:57:12Z",
+        "comment_author": "AkeelAli",
+        "comment_body": "> I am concerned about the overhead introduced by the new node because it is added to every L3 packets. AI suggests this, Only attach the node where an MTU can actually be exceeded. Packets received by vpp first checked against the RX port's max frame limit. The node only matters when an interface's MTU is set lower than the port's MTU.\r\n> \r\n> * VPP lets a plugin run code whenever an interface's MTU changes through VNET_SW_INTERFACE_MTU_CHANGE_FUNCTION\r\n> * From that callback, turn the node on when the interface's L3 MTU drops below the port MTU, and off when it goes back up.\r\n> * BVI doesn't have physical port so this node is always attached\r\n\r\nGood points. The \"conditional attach\" approach sounds promising, but it may have a couple of issues:\r\n\r\n1. BVI and bond interfaces don't have a physical port of their own, so they'd need to always attach as you mentioned. And on t0, BVI + bond hold nearly all routed traffic, so we wouldn't be saving much in this case.\r\n2. Currently, the \"RIF MTU < VPP's port MTU\" condition is true on every routed port. orchagent sends `SAI_PORT_ATTR_MTU` as 9100 + 22, and saivpp passes 9122 to `hw_interface_set_mtu`, which treats it as an L3 MTU. VPP's port MTU ends up at 9122 while the RIF MTU is 9100, so the node would never detach.\r\n\r\nIt's possible to (partially) address these issues by for example (1) Having BVI/Bond interfaces make the attach decision based on the largest physical port MTU on the switch and (2) fixing the SAIVPP to adjust for the 22 bytes overhead so the attach decision becomes meaningful.  \r\n\r\nAlternatively, there's probably a better approach with less changes/conditional-paths:\r\n\r\n1. Fold the check into the existing `ip4-validate`/`ip6-validate` nodes, which already run on every interface on the same unicast arcs. That removes the extra node hop entirely. The catch is that the MTU check would then live with `ip_validate` and depend on it being enabled.\r\n2. Make the check itself cheap: process four packets at a time with prefetch, and replace the per-packet `vnet_sw_interface_get_mtu()` with a per-interface MTU table kept up to date by the MTU-change callback.\r\n\r\nLet me know which direction you prefer."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-08T22:05:31Z",
+        "comment_author": "yue-fred-gao",
+        "comment_body": "\r\n> Alternatively, there's probably a better approach with less changes/conditional-paths:\r\n> \r\n> 1. Fold the check into the existing `ip4-validate`/`ip6-validate` nodes, which already run on every interface on the same unicast arcs. That removes the extra node hop entirely. The catch is that the MTU check would then live with `ip_validate` and depend on it being enabled.\r\n> 2. Make the check itself cheap: process four packets at a time with prefetch, and replace the per-packet `vnet_sw_interface_get_mtu()` with a per-interface MTU table kept up to date by the MTU-change callback.\r\n> \r\n> Let me know which direction you prefer.\r\nI think folding it to ip4/6-validate is good enough. We can think of it as part of ip validate check. The check itself is cheap enough. If there is a need in the future to separate it from the rest of ip validate, we can take other options discussed here.\r\n"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T01:48:26Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T01:48:39Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T02:07:46Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T02:07:56Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T02:33:42Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T02:33:52Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T14:10:48Z",
+        "comment_author": "AkeelAli",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T14:10:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T14:10:55Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "The following failed(or canceled) jobs were not retried:\n- Run SAI UT"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T14:47:19Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**9 of 9 changed files have qualified approval** for head commit `a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: -.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/rules/</code> | 1 | <code>/rules/</code> | Approved | @yue-fred-gao | 1 | - |\n| <code>/vppbld/plugins/src/ip_validate/</code> | 5 | <code>/vppbld/plugins/src/ip_validate/</code> | Approved | @yue-fred-gao | 0.8193 | - |\n| <code>/vppbld/plugins/src/sonic_ext/</code> | 1 | <code>/vppbld/plugins/src/sonic_ext/</code> | Approved | @yue-fred-gao | 1 | - |\n| <code>/vppbld/plugins/tests/ip_validate/</code> | 1 | <code>/vppbld/plugins/tests/</code> | Approved | @yue-fred-gao | 1 | - |\n| <code>/vppbld/plugins/tests/sonic_ext/</code> | 1 | <code>/vppbld/plugins/tests/sonic_ext/</code> | Approved | @yue-fred-gao | 1 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-platform-vpp/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T15:36:23Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c -->\nMerge risk assessment requested for head commit `a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T15:55:53Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b197577b932c39ff10b46e8:a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c -->\n## Merge-risk assessment: high\n\n**Recommendation: Validate before merge.** Assessed [head `a4cbb9e`](https://github.com/sonic-net/sonic-platform-vpp/commit/a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c) against [base `3bb04e7`](https://github.com/sonic-net/sonic-platform-vpp/commit/3bb04e784da411c21137d51f4007b19eef545519), with a fixed cutoff of 2026-12-09 15:45 UTC and a 14-day history window.\n\n### Why this is high risk\n\n- The new [IPv4](https://github.com/sonic-net/sonic-platform-vpp/blob/a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c/vppbld/plugins/src/ip_validate/ip4_validate_node.c#L92-L98) and [IPv6](https://github.com/sonic-net/sonic-platform-vpp/blob/a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c/vppbld/plugins/src/ip_validate/ip6_validate_node.c#L101-L107) checks run in the production unicast validation path and can drop routed traffic on every VPP interface. The cached MTUs are updated by [interface lifecycle and MTU callbacks](https://github.com/sonic-net/sonic-platform-vpp/blob/a4cbb9eeb90d7244c88cda18f874fa5f7eb8222c/vppbld/plugins/src/ip_validate/ip_validate.c#L148-L189); a stale or incorrect value therefore has a direct silent-forwarding-loss path.\n- The scope is contained to VPP and is recoverable by restoring the MTU or reverting the change, but this is production packet-forwarding behavior rather than an isolated test or diagnostic change. No log-analysis bypass, persistent-state mutation, or source defect was found.\n\n### Validation evidence and gaps\n\n- Exact-head [build `1301477`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1301477) passed both AMD64 build/`make test` jobs and built the derivative SAI image. Its [Run SAI UT check](https://github.com/sonic-net/sonic-platform-vpp/runs/148038376782) failed after 24 seconds, before the one-hour matrix normally executes; public evidence does not expose the failure detail, so current-head SAI integration remains unresolved.\n- Three retained runs\u2014[`1294817`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1294817), [`1296715`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1296715), and [`1296860`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1296860)\u2014passed VPP tests and SAI UT, but they exercised earlier heads through [`c10faa0`](https://github.com/sonic-net/sonic-platform-vpp/commit/c10faa02c8d7c0a2ac67a6f77072325d95fa28da), before the final `ip_validate` refactor.\n- [sonic-sairedis #2248](https://github.com/sonic-net/sonic-sairedis/pull/2248) and [build `1295658`](https://dev.azure.com/mssonic/be1b070f-be15-4154-aade-b1d3bfb17054/_build/results?buildId=1295658) independently passed `IngressMtuTestV4/V6` and all 46 stable-baseline selectors, but used VPP build `1294817`, whose merge commit contained old head `9a41f36`, not the assessed revision.\n- No Elastictest plan or buildimage integration was found for the assessed head. At the cutoff, [sonic-buildimage master](https://github.com/sonic-net/sonic-buildimage/commit/8c11bdd8c18fcfe43d06d65ee5adcc61389d3274) still pinned `platform/vpp` to `0fb7fe5`, so recent t0/t1 VPP MTU history is pre-change context only.\n\n### Required before merge\n\n1. Resolve the exact-head SAI job failure and rerun the companion sonic-sairedis validation against a VPP build proven to contain `a4cbb9e`, confirming `IngressMtuTestV4/V6` and the full stable baseline.\n2. Pin the assessed revision in a candidate sonic-buildimage image and run the relevant `t0-vpp`/`t1-lag-vpp` MTU and drop-counter cases with immutable image provenance.\n3. Add or demonstrate BVI IPv6 coverage and record a representative forwarding-performance comparison, because the added compare executes for every IPv4/IPv6 packet.\n\n**Confidence: High.** Direct source inspection and revision-proven historical pipelines establish the forwarding blast radius; the unresolved exact-head SAI failure and absent image-level run affect merge readiness, not the risk category.\n\nMERGE_RISK=high"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T18:12:03Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-09T18:12:15Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-10T02:20:37Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-10T02:20:48Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:01:17Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:01:27Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:04:15Z",
+        "comment_author": "AkeelAli",
+        "comment_body": "/azpw run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:04:18Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "\u26a0\ufe0f **Notice**: `/azpw run` only runs failed jobs now. If you want to trigger a whole pipline run, please rebase your branch or close and reopen the PR.\n\ud83d\udca1 **Tip**: You can also use `/azpw retry` to retry failed jobs directly.\n\nRetrying failed(or canceled) jobs..."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:04:20Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "Could not retry Azure DevOps build 1304077 because its timeline could not be read. No stages were retried. Please try again later or ask a repository maintainer to check the bot's Azure DevOps access and logs."
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:06:17Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "comment_at": "2026-12-11T04:06:28Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "review_at": "2026-12-07T19:33:10Z",
+        "review_author": "yue-fred-gao"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "review_at": "2026-12-09T14:47:12Z",
+        "review_author": "yue-fred-gao"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "review_at": "2026-12-09T16:22:09Z",
+        "review_author": "yue-fred-gao"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "review_at": "2026-12-11T15:49:57Z",
+        "review_author": "yue-fred-gao"
+    },
+    {
+        "number": 355,
+        "repo": "sonic-platform-vpp",
+        "latestReview_at": "2026-12-11T15:49:57Z",
+        "latestReview_author": "yue-fred-gao",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 353,
         "repo": "sonic-platform-vpp",
         "comment_at": "2026-12-01T02:13:24Z",
