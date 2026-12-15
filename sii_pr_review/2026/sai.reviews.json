@@ -1,5 +1,52 @@
 [
     {
+        "number": 2389,
+        "repo": "sai",
+        "comment_at": "2026-12-09T04:45:25Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "comment_at": "2026-12-11T19:13:13Z",
+        "comment_author": "tjchadaga",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "comment_at": "2026-12-11T19:13:23Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "review_at": "2026-12-11T13:57:14Z",
+        "review_author": "kcudnik"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "review_at": "2026-12-14T17:29:16Z",
+        "review_author": "tjchadaga"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "latestReview_at": "2026-12-11T13:57:14Z",
+        "latestReview_author": "kcudnik",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 2389,
+        "repo": "sai",
+        "latestReview_at": "2026-12-14T17:29:16Z",
+        "latestReview_author": "tjchadaga",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 2379,
         "repo": "sai",
         "comment_at": "2026-11-03T19:03:56Z",
@@ -454,6 +501,106 @@
         "repo": "sai",
         "latestReview_at": "2026-10-23T16:07:03Z",
         "latestReview_author": "tjchadaga",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-10-08T16:15:38Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-10-08T20:31:24Z",
+        "comment_author": "bingwang-ms",
+        "comment_body": "Thanks for digging into this and for the detailed writeup on #2361 \u2014 you're right that `git tag --merged HEAD` would have been the wrong fix. I verified the regression it would've caused: point releases are tagged on release branches that often aren't ancestors of `master`/later branches, so scoping tags by ancestry would've bumped the recorded version for attributes first shipped in a point release to the next ancestor tag's version instead \u2014 a real correctness problem since `apiversion` is compared against a vendor's `sai_query_api_version()` at runtime.\n\nI reproduced your results independently: checked out `v1.17.5` in a full clone (tags up to `v1.19.1` present) and ran the old vs. new script.\n\n- Old script: 5,821 defines (polluted by attributes from tags/branches not applicable to this checkout)\n- New script: 2,650 defines \u2014 exactly matches the real attribute count in `v1.17.5`'s headers\n- Diffed the version value for every attribute common to both outputs: **zero differences** \u2014 confirms no regression in \"earliest version introduced\" semantics, only removal of bogus entries for attributes that don't exist in the checked-out headers.\n\nThis matches your test table exactly. The approach (buffer all tag/attr pairs, gate emission on presence in the `HEAD` header scan, keep earliest-tag-wins ordering) is correct and nicely sidesteps the release-branch-ancestry problem without needing to scope the tag scan itself.\n\nLGTM \u2014 approving. Would also support backporting this to `v1.19`, `v1.18`, and `v1.17` as you suggested, since those are the branches actually consumed downstream (e.g. sonic-sairedis pins against them).\n"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-10-13T18:45:35Z",
+        "comment_author": "terence-nexthop",
+        "comment_body": "Hi @kcudnik @tjchadaga, could you please invoke azure pipelines to run checks when you get a chance. Thanks!"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-10-15T14:54:16Z",
+        "comment_author": "kcudnik",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-10-15T14:54:26Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-11-17T22:30:15Z",
+        "comment_author": "terence-nexthop",
+        "comment_body": "@kcudnik @tjchadaga all checks have passed and this is approved, could one of you merge this when you get the chance. Thanks!"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-12-01T12:45:24Z",
+        "comment_author": "kcudnik",
+        "comment_body": "@terence-nexthop can you reflect on my comment https://github.com/opencomputeproject/SAI/issues/2361#issuecomment-6078432807"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "comment_at": "2026-12-14T17:45:41Z",
+        "comment_author": "terence-nexthop",
+        "comment_body": "@kcudnik Thanks for reviewing. If there are no further concerns could you merge this when you get the chance. Thanks!"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "review_at": "2026-10-08T20:32:06Z",
+        "review_author": "bingwang-ms"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "review_at": "2026-10-09T09:46:11Z",
+        "review_author": "kcudnik"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "review_at": "2026-10-09T09:47:11Z",
+        "review_author": "kcudnik"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "review_at": "2026-12-02T08:13:35Z",
+        "review_author": "kcudnik"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "review_at": "2026-12-02T08:14:33Z",
+        "review_author": "kcudnik"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "latestReview_at": "2026-12-02T08:14:33Z",
+        "latestReview_author": "kcudnik",
+        "latestReview_state": "APPROVED"
+    },
+    {
+        "number": 2363,
+        "repo": "sai",
+        "latestReview_at": "2026-10-08T20:32:06Z",
+        "latestReview_author": "bingwang-ms",
         "latestReview_state": "APPROVED"
     },
     {
