@@ -1,5 +1,73 @@
 [
     {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-06T04:40:05Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-06T04:40:13Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-06T04:40:23Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-09T05:32:09Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**4 of 4 changed files have qualified approval** for head commit `007812847e937d3149ace0819c42be9a2e773421`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @yxieca.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 1 | <code>/</code> | Approved | - | 0 | - |\n| <code>/.azure-pipelines/</code> | 1 | <code>/</code> | Approved | - | 0 | - |\n| <code>/.github/workflows/</code> | 2 | <code>/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-dhcpmon/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-09T05:35:44Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- sonic-merge-risk-assessment:007812847e937d3149ace0819c42be9a2e773421 -->\nMerge risk assessment requested for head commit `007812847e937d3149ace0819c42be9a2e773421`. This confirms submission only, not completion or approval to merge."
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "comment_at": "2026-12-09T05:44:25Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "<!-- elastictest-merge-risk:6b18e8b0a8e52067e0add769:007812847e937d3149ace0819c42be9a2e773421 -->\n## Merge-risk assessment\n\n**Medium merge risk \u2014 Validate before merge.** Assessed [head `007812847e937d3149ace0819c42be9a2e773421`](https://github.com/sonic-net/sonic-dhcpmon/commit/007812847e937d3149ace0819c42be9a2e773421) against [base `65c93eb222c98c01c9cd247208b0fe9f23fb4ff9`](https://github.com/sonic-net/sonic-dhcpmon/commit/65c93eb222c98c01c9cd247208b0fe9f23fb4ff9), cutoff `2026-12-09T05:35:55Z`. **\ud83d\udfe0 Confidence: Medium.** Direct source and exact-revision CI establish the ordinary PR behavior, but no live merge-group execution or repository-ruleset/app-binding readback validates the new queue path.\n\n### Why\n\n- This changes shared CI selection for every future `master` merge-group commit: the new gate runs the existing Bazel AMD64/ARM64 workflow, while the Azure AMD64/ARM64/ARMHF contexts become agentless acknowledgements on queue refs. Ordinary PR validation remains outside that branch guard.\n- The [queue gate](https://github.com/sonic-net/sonic-dhcpmon/blob/007812847e937d3149ace0819c42be9a2e773421/.github/workflows/merge-queue.yml#L14-L37) is fail-closed for failed, cancelled, skipped, or missing reusable-workflow results, and the [Azure bypass](https://github.com/sonic-net/sonic-dhcpmon/blob/007812847e937d3149ace0819c42be9a2e773421/.azure-pipelines/build.yml#L19-L25) is narrowly scoped to `gh-readonly-queue/master/`. No production code, test assertions, retries, skips, or LogAnalyzer policy change.\n- Exact-head PR evidence is green: both native Bazel jobs passed, and [Azure build 1298171](https://dev.azure.com/mssonic/build/_build/results?buildId=1298171) ran merge commit [`e6a0e5a1340275efe303bdff46bfca50c8c9ed2a`](https://github.com/sonic-net/sonic-dhcpmon/commit/e6a0e5a1340275efe303bdff46bfca50c8c9ed2a), which incorporates the assessed head, with 3/3 architecture jobs successful and no retries.\n- The material gap is queue-path coverage: there were **0** Azure queue-ref builds in the fixed 14-day window and **0** after widening to 30 days. The PR-event `Bazel merge queue` check passed only because the reusable queue call was intentionally skipped, so it does not validate a combined queue SHA, required-check app bindings, or branch/ruleset behavior.\n\n### Required validation\n\nRun one controlled merge-queue entry before broad rollout and verify the combined queue SHA is checked by both Bazel architectures; all existing required contexts report from their expected apps; Azure's three preserved contexts are agentless while legacy build/test work does not run; failure/cancellation/missing-result cases block; and queue-ref creation/cleanup plus the 180-minute timeout work as configured. Retain the documented rollback path if any required app or ruleset does not support the queue ref.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "review_at": "2026-12-06T04:45:18Z",
+        "review_author": "copilot-pull-request-reviewer"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "review_at": "2026-12-09T05:32:04Z",
+        "review_author": "yxieca"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "latestReview_at": "2026-12-06T04:45:18Z",
+        "latestReview_author": "copilot-pull-request-reviewer",
+        "latestReview_state": "COMMENTED"
+    },
+    {
+        "number": 133,
+        "repo": "sonic-dhcpmon",
+        "latestReview_at": "2026-12-09T05:32:04Z",
+        "latestReview_author": "yxieca",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 132,
         "repo": "sonic-dhcpmon",
         "comment_at": "2026-12-01T02:13:34Z",
