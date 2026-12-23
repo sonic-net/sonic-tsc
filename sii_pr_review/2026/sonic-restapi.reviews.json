@@ -1,5 +1,39 @@
 [
     {
+        "number": 221,
+        "repo": "sonic-restapi",
+        "comment_at": "2026-12-22T01:34:51Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<!-- AzurePipelinesStatusComment -->\n<samp>\nAzure Pipelines:<br>\r\nThere may be pipelines that require an authorized user to comment /azp run to run.<br>\r\n\n</samp>"
+    },
+    {
+        "number": 221,
+        "repo": "sonic-restapi",
+        "comment_at": "2026-12-22T01:35:00Z",
+        "comment_author": "mssonicbld",
+        "comment_body": "/azp run"
+    },
+    {
+        "number": 221,
+        "repo": "sonic-restapi",
+        "comment_at": "2026-12-22T01:35:11Z",
+        "comment_author": "azure-pipelines",
+        "comment_body": "<samp>\nAzure Pipelines:<br>\r\nSuccessfully started running 1 pipeline(s).<br>\r\n\n</samp>"
+    },
+    {
+        "number": 221,
+        "repo": "sonic-restapi",
+        "review_at": "2026-12-22T02:39:15Z",
+        "review_author": "bhouse-nexthop"
+    },
+    {
+        "number": 221,
+        "repo": "sonic-restapi",
+        "latestReview_at": "2026-12-22T02:39:15Z",
+        "latestReview_author": "bhouse-nexthop",
+        "latestReview_state": "APPROVED"
+    },
+    {
         "number": 217,
         "repo": "sonic-restapi",
         "comment_at": "2026-12-06T02:18:45Z",
@@ -228,13 +262,6 @@
     {
         "number": 213,
         "repo": "sonic-restapi",
-        "comment_at": "2026-12-06T19:23:06Z",
-        "comment_author": "prsunny",
-        "comment_body": "@yxieca , would you help with merge?"
-    },
-    {
-        "number": 213,
-        "repo": "sonic-restapi",
         "comment_at": "2026-12-06T19:27:47Z",
         "comment_author": "mssonicbld",
         "comment_body": "<!-- sonic-qualified-approval-coverage -->\n## Qualified approval coverage\n\n**1 of 1 changed files have qualified approval** for head commit `5cfa38322ac63f3fae38ee1ff29935a384b2a00d`.\n\n**All changed folders have qualified approval.** The `Qualified-approval` label indicates this PR meets the qualified-approval requirement for auto-merge.\n\nOther merge conditions, including required checks, branch protection, draft state, and mergeability, still apply. The bot does not enable auto-merge or merge the PR.\n\nA folder qualifies when the sum of its mapped active approvers' scores is **at least 0.4**. Each approver counts once per folder; a total of exactly 0.4 qualifies.\nAlternatively, a file qualifies through approval by a matching CODEOWNER (including team members).\nAn active current-head approval from a repository administrator qualifies all changed paths.\nApproving repository administrators: @prsunny.\n\n| Changed folder | Files | Reviewer mapping | Status | Mapped approvers | Approval score | Approving code owners |\n|---|---:|---|---|---|---:|---|\n| <code>/</code> | 1 | <code>/</code> | Approved | - | 0 | - |\n\n[Reviewer mapping](https://github.com/sonic-net/sonic-tsc/blob/master/pr_reviewer/sonic-restapi/pr_reviewer-by-files.yml)\nCODEOWNERS: not available.\n\n<div align=\"right\"><sub>---Powered by SONiC BuildBot</sub></div>"
@@ -280,6 +307,13 @@
         "comment_at": "2026-12-07T23:41:15Z",
         "comment_author": "mssonicbld",
         "comment_body": "<!-- elastictest-merge-risk:6b17428b81e1c891ac193aed:e519beb7526feb5519f2a748596bdb502b4a8b97 -->\n## Elastictest merge-risk assessment\n\n**Risk: medium. \ud83d\udfe0 Confidence: Medium. Recommendation: Validate before merge.**\n\nAssessed [head `e519beb7526feb5519f2a748596bdb502b4a8b97`](https://github.com/sonic-net/sonic-restapi/commit/e519beb7526feb5519f2a748596bdb502b4a8b97) against [base `51f8b6f01637f7835b5df2b145e9e0856db30c43`](https://github.com/sonic-net/sonic-restapi/commit/51f8b6f01637f7835b5df2b145e9e0856db30c43), with evidence cutoff 2026-12-07 23:34:49 UTC. The [Makefile change](https://github.com/sonic-net/sonic-restapi/blob/e519beb7526feb5519f2a748596bdb502b4a8b97/Makefile#L20-L27) removes race instrumentation from the shipped REST server while preserving the existing test-build flags, including the pre-existing armhf exception. The optional REST service's runtime timing and detection of latent races can change, but the diff does not modify API, authentication or schema logic. The bounded code change supports medium risk; the exact-head and release-runtime validation gaps leave material uncertainty.\n\n**Evidence and gaps**\n- [Earlier PR CI](https://github.com/sonic-net/sonic-restapi/pull/213#issuecomment-7463638286) for an older head built the release binary without `-race` and reported 109/109 tests passing; a target-branch run also reported 109/109. Those results do not validate the newly requested head and base.\n- The [current-head component check](https://github.com/sonic-net/sonic-restapi/runs/147061069487) was queued at the cutoff. The [test container](https://github.com/sonic-net/sonic-restapi/blob/e519beb7526feb5519f2a748596bdb502b4a8b97/supervisor/rest_api_test.conf#L1-L3) runs `go-server-server.test`, not the uninstrumented release executable. The existing buildimage pin also retains the old Makefile, so it is not evidence that a candidate image contains this change.\n\n**Before merge:** obtain a completed exact-head component build, then smoke- and load-test the uninstrumented release container, including concurrent authenticated reads/writes and resource usage, on the intended image and backport environment. The reported CPU/memory improvement and the author-provided branch test output are not independently established for this revision.\n\nMERGE_RISK=medium"
+    },
+    {
+        "number": 213,
+        "repo": "sonic-restapi",
+        "comment_at": "2026-12-22T21:44:41Z",
+        "comment_author": "prsunny",
+        "comment_body": "@yejianquan , would you approve this for 202611. This fix is a required one. "
     },
     {
         "number": 213,
