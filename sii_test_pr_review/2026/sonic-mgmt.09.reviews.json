@@ -27872,6 +27872,13 @@
     {
         "number": 27047,
         "repo": "sonic-mgmt",
+        "comment_at": "2026-12-22T16:21:15Z",
+        "comment_author": "alexandre-nexthop",
+        "comment_body": "Hi @peterbailey-arista, could you please request a 202608 backport for this PR? \r\n\r\n#29542 needs `_run_sonic_db_cli` from it, and @weiguo-nvidia [asked for #29542 on 202608](https://github.com/sonic-net/sonic-mgmt/pull/29542#issuecomment-7728064137), [with this PR backported first](https://github.com/sonic-net/sonic-mgmt/pull/29542#issuecomment-7936799108).\r\n\r\n202608 also has the bug fixed here (#27046): its [`sonic_db.py`](https://github.com/Azure/sonic-mgmt.msft/blob/c9efdd9bfb358d42855a7393ed5d7b8c53484f90/tests/common/helpers/sonic_db.py#L225-L316) is still the version from just before this PR.\r\nThe merge commit cherry-picks onto it without conflicts.\r\n\r\nThe bot needs these entries in the PR description:\r\n\r\n```markdown\r\n### Back port request\r\n- [x] 202608\r\n\r\nTracking issue/work item for backport/cherry-pick request (GitHub issue or Microsoft ADO): #27046\r\nFailure type: day-one issue\r\n\r\n### Tested branch\r\n- [x] 202608\r\n\r\n### Test result\r\n202608: unit tests only, no device run. With this PR and #29542 applied on 202608 (c9efdd9), the 39 tests in `tests/redfish/unit_tests` and `unit_test_sonic_db_hexists.py` pass. They run `_run_sonic_db_cli` for a plain host and for an ASIC namespace.\r\n```\r\n\r\nIf you have a 202608 result from a multi-ASIC device, that would be better evidence.\r\n\r\n@judyjoseph @yxieca @ediwibowo-msft, if that is easier, could one of you add the msft-202608 labels directly, as was done on e.g. #25012?\r\n"
+    },
+    {
+        "number": 27047,
+        "repo": "sonic-mgmt",
         "review_at": "2026-08-17T17:29:11Z",
         "review_author": "eder-arista"
     },
